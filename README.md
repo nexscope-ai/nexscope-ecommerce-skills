@@ -4,9 +4,9 @@
 
 # E-commerce Skills by Nexscope
 
-**155 portable skills for ecommerce research, marketplace intelligence, product discovery, keyword analysis, trend research, sourcing, patent and trademark screening, multimodal tasks, and GEO workflows.**
+**157 portable skills for ecommerce research, marketplace intelligence, product discovery, keyword analysis, trend research, sourcing, patent and trademark screening, multimodal tasks, and GEO workflows.**
 
-[![Skills](https://img.shields.io/badge/skills-155-2563eb)](#all-155-skills)
+[![Skills](https://img.shields.io/badge/skills-157-2563eb)](#all-157-skills)
 [![skills.sh](https://skills.sh/b/nexscope-ai/nexscope-ecommerce-skills)](#quick-start)
 [![License: Proprietary](https://img.shields.io/badge/license-proprietary-lightgrey)](#license)
 
@@ -89,15 +89,16 @@ Examples:
 | Amazon Intelligence | 56 |
 | TikTok Shop Intelligence | 23 |
 | Ozon Intelligence | 13 |
-| Patent, Trademark & Compliance | 25 |
+| Patent, Trademark & Compliance | 26 |
+| Public Social Research | 1 |
 | 1688 Sourcing | 5 |
 | Other Marketplaces & Storefronts | 23 |
 | Web, Trends, Multimodal & GEO | 10 |
-| **Total** | **155** |
+| **Total** | **157** |
 
 ---
 
-## All 155 Skills
+## All 157 Skills
 
 ### Amazon Intelligence (56)
 
@@ -206,13 +207,13 @@ Examples:
 | [`ozon-seller-products`](./ecommerce-ozon-seller-products/) | Retrieve Ozon products for a seller. |
 | [`ozon-shop-search`](./ecommerce-ozon-shop-search/) | Search Ozon shops and seller metrics. |
 
-### Patent, Trademark & Compliance (25)
+### Patent, Trademark & Compliance (26)
 
 | Skill | What it does |
 |---|---|
-| [`design-similarity-search`](./ecommerce-design-similarity-search/) | Find visually similar design-patent candidates from a product image using SIF. |
+| [`design-similarity-search`](./ecommerce-design-similarity-search/) | Find visually similar design registrations with optional semantic reranking, or retrieve exact registration details. |
 | [`google-patent-search`](./ecommerce-google-patent-search/) | Search Google Patents by keyword and filters. |
-| [`maidalv-product-tro-detection`](./ecommerce-maidalv-product-tro-detection/) | Assess product imagery for TRO, trademark, patent, and copyright infringement risk. |
+| [`maidalv-product-tro-detection`](./ecommerce-maidalv-product-tro-detection/) | Assess product imagery for IP risk and screen print-on-demand artwork for similar IP and available TRO leads. |
 | [`patent-abstract-image-data`](./ecommerce-patent-abstract-image-data/) | Retrieve patent abstract image data. |
 | [`patent-cited-by`](./ecommerce-patent-cited-by/) | Retrieve patents that cite a specified patent. |
 | [`patent-claims`](./ecommerce-patent-claims/) | Retrieve original patent claims and claim counts. |
@@ -232,11 +233,18 @@ Examples:
 | [`ruiguan-gun-parts-search`](./ecommerce-ruiguan-gun-parts-search/) | Check product images against a database of policy-violating items using visual similarity. |
 | [`ruiguan-trademark-graphic-detection`](./ecommerce-ruiguan-trademark-graphic-detection/) | Detect graphic trademarks in product images by comparing against registered trademark databases across multiple regions. |
 | [`text-trademark-detector`](./ecommerce-text-trademark-detector/) | Detect trademark risks in product titles and text. |
+| [`trademark-text-detection`](./ecommerce-trademark-text-detection/) | Screen product text by jurisdiction and review the detector field reference. |
 | [`utility-patent-detector`](./ecommerce-utility-patent-detector/) | Check products for utility patent similarity. |
 | [`zhihuiya-patent-image-search`](./ecommerce-zhihuiya-patent-image-search/) | Search for visually similar design patents using an image, with country, legal status, and date filters. |
 | [`zhihuiya-utility-patent-image-search`](./ecommerce-zhihuiya-utility-patent-image-search/) | Search for visually similar utility model patents using an image, with country, legal status, and date filters. |
 
 These skills support research and screening workflows. Their results are not legal advice and do not replace review by a qualified intellectual property professional.
+
+### Public Social Research (1)
+
+| Skill | What it does |
+|---|---|
+| [`public-social-research`](./ecommerce-public-social-research/) | Look up public engagement, account activity, and business reviews across supported platforms. |
 
 ### 1688 Sourcing (5)
 

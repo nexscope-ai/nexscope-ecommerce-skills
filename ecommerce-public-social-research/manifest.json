@@ -1,0 +1,15 @@
+{
+  "name": "ecommerce-public-social-research",
+  "version": "1.0.0",
+  "description": "Read public engagement metrics, account details, discussion activity and business reviews across supported platforms.",
+  "triggers": [
+    "Read public engagement metrics, account details, discussion activity and business reviews across supported platforms."
+  ],
+  "files": [
+    "SKILL.md",
+    "references/api.md",
+    "references/api.json",
+    "scripts/public_social.py",
+    "scripts/_research_client.py"
+  ]
+}

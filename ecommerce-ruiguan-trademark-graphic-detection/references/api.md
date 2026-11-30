@@ -1,5 +1,6 @@
 # Ruiguan Graphic Trademark Detection API Reference
 
+The research proxy checks that the upstream HTTP result is successful. A missing, null, blank or 2xx gateway `errcode` permits business validation. When present, `errorCode` must be 200. Successful detections return a result array, which may be empty. The client caches successful results only. `_cache.hit` and `_http_status` may appear in local file output.
 ## Request Specification
 
 - **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/ruiguan/trademarkGraphicDetection`
@@ -12,8 +13,8 @@ POST Body (JSON):
 
 | Parameter | Type | Required | Description |
 |------|------|------|------|
-| imageUrl | string | Yes | Product image URL or base64-encoded image data (maximum 1000 characters) |
-| topNumber | integer | Yes | Maximum number of YOLO coordinates to return; default `5`, maximum `100`. The actual number returned may be lower than requested |
+| imageUrl | string | Yes | Publicly reachable HTTP(S) image URL up to 1000 characters. Submit an image link. |
+| topNumber | integer | Yes | Maximum number of YOLO coordinates to return; range `1`–`100`, default `5`. The actual number returned may be lower than requested |
 | productTitle | string | No | Product title for context-aware detection (maximum 1000 characters) |
 | trademarkName | string | No | Possible graphic logo name to narrow the search (maximum 1000 characters) |
 | regions | string | No | Country/region codes to check, separated by commas; defaults to all countries when omitted. Values: US (United States), WO (World Intellectual Property), ES (Spain), GB (United Kingdom), DE (Germany), IT (Italy), CA (Canada), MX (Mexico), EM (European Union), AU (Australia), FR (France), JP (Japan), TR (Turkey), BX (Bolivia), CN (China) |

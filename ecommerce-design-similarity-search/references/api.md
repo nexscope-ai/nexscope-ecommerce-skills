@@ -20,14 +20,19 @@ The bundled client uses the existing research compatibility route. The public bu
 | topLoc | Optional distinct two-digit strings, max 32; e.g. ["09"] |
 | locarnoClasses | Optional distinct NN-NN strings, max 64; e.g. ["09-01"] |
 | patentStatus | Optional distinct integer array [0], [1] or [0,1]; 0 inactive, 1 active; omit for no preference |
+| semanticRerank | Optional boolean, default false. True requests intelligent reranking and bypasses the local and proxy caches. Use the candidate order returned by the service. |
 
 Omit unused fields; null/scalar filter values, duplicate items, numeric strings, unknown fields and both/no image sources are rejected. Classification strings preserve leading zeros. The client validates before network access.
 
 Example request (replace image URL with the user's actual reachable image):
 
 ```json
-{"imageUrl":"https://example.com/product.png","title":"Bottle","topK":20,"regions":["US","EM"],"topLoc":["09"]}
+{"imageUrl":"https://example.com/product.png","title":"Bottle","topK":20,"regions":["US","EM"],"topLoc":["09"],"semanticRerank":true}
 ```
+
+Nexscope supplies the required upstream `REQUEST_MODE: skill` header for search and registration details. Public requests continue to use the normal Nexscope authentication and JSON body.
+
+Successful searches with candidates may also return an `agentFile` path. The file preserves candidate order and values under root `data`, renames the candidate `title` and matching column field to `designTitle` (displayed as “Title”), and carries source and business metadata in `dataMeta`. The bundled client requests original gateway status on the authenticated research compatibility route using `X-Nexscope-Sif-Gateway-Status: 1`. It copies `data.nexscopeGatewayStatus.errcode` and `data.nexscopeGatewayStatus.errmsg` to the Agent file root as returned, including null and blank values when supplied. Trace and fee fields keep their gateway-level positions. The normal REST envelope still uses the Nexscope status and message. Cached artifacts created before this metadata was available may omit it. The client does not infer missing values or send a request solely to fill them. The raw Nexscope response is also saved. Empty or incompatible results retain the raw response for inspection.
 
 Prepare local image input without upload:
 

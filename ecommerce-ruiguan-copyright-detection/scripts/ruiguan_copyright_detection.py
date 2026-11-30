@@ -31,6 +31,31 @@ def _cache_path(params):
     return os.path.join(d, "{}-{}.json".format(SLUG, _cache_key(params)))
 
 
+def successful_response(result):
+    if not isinstance(result, dict) or result.get("error"):
+        return False
+    status = result.get("_http_status", 200)
+    if type(status) is not int or not 200 <= status < 300:
+        return False
+    if "_cache" in result and not isinstance(result["_cache"], dict):
+        return False
+    if "code" in result:
+        if type(result["code"]) is not int or result["code"] != 0:
+            return False
+        payload = result.get("data")
+    else:
+        payload = result
+    if not isinstance(payload, dict) or payload.get("error"):
+        return False
+    gateway = payload.get("errcode")
+    code = "" if gateway is None else str(gateway).strip()
+    if code and not (len(code) == 3 and code.isascii() and code.isdigit() and code[0] == "2"):
+        return False
+    if "errorCode" in payload and str(payload["errorCode"]).strip() != "200":
+        return False
+    return isinstance(payload.get("data"), list)
+
+
 def load_cache(params):
     p = _cache_path(params)
     if not os.path.isfile(p):
@@ -40,8 +65,9 @@ def load_cache(params):
     try:
         with open(p, encoding="utf-8") as f:
             payload = json.load(f)
-        if isinstance(payload, dict):
-            payload.setdefault("_cache", {})["hit"] = True
+        if not successful_response(payload):
+            return None
+        payload.setdefault("_cache", {})["hit"] = True
         return payload
     except (OSError, json.JSONDecodeError):
         return None
@@ -133,9 +159,12 @@ def call_api(params):
     except HTTPError as error:
         raw = error.read().decode("utf-8", errors="replace") if error.fp else ""
         try:
-            return json.loads(raw)
+            original = json.loads(raw)
+            if isinstance(original, dict):
+                return {**original, "_http_status": error.code}
+            return {"_http_status": error.code, "error": "Unexpected gateway response", "response": original}
         except ValueError:
-            return {"error": "HTTP {}: {}".format(error.code, error.reason), "details": raw}
+            return {"_http_status": error.code, "error": "HTTP {}: {}".format(error.code, error.reason), "details": raw}
     except URLError as error:
         return {"error": "Connection failed: {}".format(error.reason)}
 
@@ -168,7 +197,7 @@ def main():
     result = load_cache(params) if use_cache else None
     if result is None:
         result = call_api(params)
-        if use_cache:
+        if use_cache and successful_response(result):
             save_cache(params, result)
 
     serialized = json.dumps(result, ensure_ascii=False)
@@ -178,7 +207,7 @@ def main():
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(json.dumps(result, ensure_ascii=False, indent=2))
         print("Saved full response: {} ({} bytes)".format(out_path, len(serialized)))
-        if result.get("_cache", {}).get("hit"):
+        if successful_response(result) and result.get("_cache", {}).get("hit"):
             print("Cache hit")
     except OSError as e:
         print("Failed to save to {}: {}".format(out_path, e), file=sys.stderr)
@@ -187,6 +216,8 @@ def main():
         print(serialized)
     else:
         summarize(result)
+    if not successful_response(result):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

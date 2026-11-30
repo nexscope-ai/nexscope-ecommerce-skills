@@ -42,3 +42,23 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Print-on-demand image search
+
+| Operation | Nexscope REST path |
+|---|---|
+| `pod-image-detection` | `POST /ai/podImageTroDetect` |
+
+Send `mainProductImage` as a public HTTP(S) URL, raw Base64, or a JPEG, PNG, WEBP or GIF Base64 data URI (maximum 10 MiB decoded). Optional `description` accepts up to 1000 characters, and `language` accepts `en` or `zh` (default `zh`). The package sends user-supplied image input without switching to Flash.
+
+After outer numeric `code: 0`, check `data.status=completed`, `data.resultStatus=success`, `data.checkMode=lite` and a `data.results` array. A successful empty list provides no candidate leads. Report optional case details only when present. Use `normalizedScore` as a 0–1 relevance score. Preserve returned registration numbers as strings.
+
+Find the exact schema and a successful zero-candidate format sample under `pod-image-detection` in `api.json`. The sample is illustrative.
+
+## Authentication and errors
+
+Read `NEXSCOPE_API_KEY` and `NEXSCOPE_PROXY_BASE` from the environment. The default base is `https://api.nexscope.ai`. Invoke the Nexscope REST API with a Bearer API key. Keep credentials out of request files, commands and artifacts. Invoking the Skill consumes credits.
+
+Preview with the package script first. Append `--execute` only for an approved request. Each invocation sends one request. If a call times out or returns a malformed response, reconcile the outcome before sending it again.
+
+HTTP 401 means Nexscope authentication failed. HTTP 402 means insufficient credits. HTTP 429 requires honoring `Retry-After` when supplied. Outer numeric `code: 0` indicates platform success; use the operation's data checks before reporting a result. Outer `cost` is elapsed time. The full response and available billing headers are retained in the result artifact with credentials removed.

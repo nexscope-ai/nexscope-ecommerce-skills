@@ -1,5 +1,6 @@
 # Ruiguan Utility Patent Detection API Reference
 
+The research proxy checks that the upstream HTTP result is successful. A missing, null, blank or 2xx gateway `errcode` permits business validation. When present, `errorCode` must be 200. Successful detections return a result array, which may be empty. The client caches successful results only. `_cache.hit` and `_http_status` may appear in local file output.
 ## API Specification
 
 - **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/ruiguan/utilityPatentDetection`
@@ -14,7 +15,7 @@ POST Body (JSON):
 |------|------|------|------|
 | productTitle | string | Yes | Product title, max 1000 characters |
 | productDescription | string | Yes | Product description, max 1000 characters |
-| region | string | Yes | Country/region code(s) where the product is intended for sale, multiple separated by commas. Currently supports US. Default `US` |
+| region | string | Yes | Country/region code(s) where the product is intended for sale, multiple separated by commas. Use `US`, the only supported market. Default `US` |
 | topNumber | integer | Yes | Number of results to recall, range: 10--200, default `100` |
 
 

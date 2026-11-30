@@ -1,0 +1,15 @@
+{
+  "name": "ecommerce-trademark-text-detection",
+  "version": "1.0.0",
+  "description": "Screen a product title or description for trademark matches and review the detector field reference.",
+  "triggers": [
+    "Screen a product title or description for trademark matches and review the detector field reference."
+  ],
+  "files": [
+    "SKILL.md",
+    "references/api.md",
+    "references/api.json",
+    "scripts/trademark_text.py",
+    "scripts/_research_client.py"
+  ]
+}

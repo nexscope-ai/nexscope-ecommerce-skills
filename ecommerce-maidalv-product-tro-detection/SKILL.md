@@ -1,8 +1,8 @@
 ---
-name: ecommerce.maidalv-product-tro-detection
-version: 1.0.3
+name: ecommerce-maidalv-product-tro-detection
+version: 1.0.4
 category: ecommerce
-description: Assess product imagery for TRO, trademark, patent, and copyright infringement risk. Use this skill when the user asks for this exact ecommerce workflow, analysis, data lookup, or deliverable.
+description: Assess product imagery for infringement risk and screen print-on-demand artwork for similar IP.
 ---
 
 # Maidalv Product Tro Detection
@@ -26,6 +26,7 @@ Assess product imagery for TRO, trademark, patent, and copyright infringement ri
 |---|---|---:|---:|
 | `maidalv_check_api_flash` | local-script | no | yes |
 | `upload_image` | local-script | yes | yes |
+| `pod-image-detection` | local-script | no | yes |
 
 The machine-readable source of truth is `references/api.json`. Field-level payload rules remain operation-specific; do not invent identifiers, filters, credentials, or marketplace facts.
 
@@ -36,6 +37,12 @@ Run only the package-local script recorded in the selected operation's `upstream
 ## Response handling
 
 For the research HTTP response, require a numeric outer `code` equal to `0` before using `data`. Nonzero codes are platform failures; display outer `msg` without interpreting its wording as a retry instruction. Nexscope preserves upstream messages and translates Chinese to English; successful responses may have `msg: null`. HTTP 200 alone and nested business `code` / `status` do not replace the platform check. See `references/api.md` for response paths and task-specific states.
+
+## Print-on-demand artwork
+
+Choose `pod-image-detection` for an explicit request to screen POD artwork. Use Flash for the existing general product-screening workflow. Request a public image URL or JPEG, PNG, WEBP or GIF Base64 up to 10 MiB. Accept an empty candidate list after a completed Lite response and report only available case leads. A similarity score measures relevance from 0 to 1.
+
+Preview with `python scripts/pod_image_tro.py pod-image-detection --params-file pod.json`. Append `--execute` for one approved request. Local images can use the existing upload workflow after the user approves the upload. Preserve the existing upload confirmation flags.
 
 ## Usage Examples
 

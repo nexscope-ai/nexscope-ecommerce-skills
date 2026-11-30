@@ -1,0 +1,1749 @@
+{
+  "name": "ecommerce-trademark-text-detection",
+  "version": "1.0.0",
+  "description": "Screen a product title or description for trademark matches and review the detector field reference.",
+  "entrypoint": "scripts/trademark_text.py",
+  "operationCount": 2,
+  "operations": [
+    {
+      "id": "detect",
+      "slug": "data-trademark-text-detection",
+      "summary": "Screen product titles or descriptions for trademark matches, risk-ranked candidates, jurisdiction coverage and registration evidence.",
+      "method": "POST",
+      "gatewayPath": "/ai/trademarkTextDetect",
+      "upstreamPath": "scripts/trademark_text.py",
+      "publicPath": "/ai/trademarkTextDetect",
+      "mcpToolName": "nexscope_data_trademark_text_detection",
+      "mutation": false,
+      "callable": true,
+      "executionMode": "local-script",
+      "requiredInputs": [],
+      "requiredAnyGroups": [
+        {
+          "fields": [
+            "productTitle",
+            "productText"
+          ],
+          "message": "Provide a product title or product text."
+        }
+      ],
+      "optionalInputs": [
+        "productTitle",
+        "productText",
+        "regions",
+        "mode",
+        "riskMode",
+        "limit",
+        "nameLimit",
+        "evidenceLimit",
+        "includeDead",
+        "includeNumberDetails"
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "productTitle": {
+            "type": "string",
+            "description": "Product title. Supply a title, product text, or both. No surrounding whitespace.",
+            "minLength": 1,
+            "maxLength": 5000,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "productText": {
+            "type": "string",
+            "description": "Product description or bullet points. No surrounding whitespace.",
+            "minLength": 1,
+            "maxLength": 50000,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "description": "Two-letter codes. EU maps to EM. At most 20 distinct codes after normalization. Omit or pass [] for unrestricted coverage."
+          },
+          "mode": {
+            "type": "string",
+            "description": "Smart can review and rerank rule matches. Fast uses rules only.",
+            "enum": [
+              "smart",
+              "fast"
+            ],
+            "default": "smart"
+          },
+          "riskMode": {
+            "type": "string",
+            "description": "Balanced excludes low-risk candidates rejected in review. Strict keeps review-approved or high-risk candidates. Full keeps all candidates. Fast always uses full.",
+            "enum": [
+              "balanced",
+              "strict",
+              "full"
+            ],
+            "default": "balanced"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum registration-level rows.",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 100
+          },
+          "nameLimit": {
+            "type": "integer",
+            "description": "Maximum name-level risk candidates.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 100
+          },
+          "evidenceLimit": {
+            "type": "integer",
+            "description": "Maximum name-level match evidence records.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 200
+          },
+          "includeDead": {
+            "type": "boolean",
+            "description": "Include expired records. Pending or unknown status can still appear when false.",
+            "default": true
+          },
+          "includeNumberDetails": {
+            "type": "boolean",
+            "description": "Expand up to 2,000 nested number details. Registration-level results remain available when false.",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "productTitle"
+            ]
+          },
+          {
+            "required": [
+              "productText"
+            ]
+          }
+        ]
+      },
+      "responseSchema": {
+        "required": [
+          "code",
+          "msg",
+          "data",
+          "ts",
+          "time",
+          "cost",
+          "traceId"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "upstreamRequestId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "description": "Source request identifier."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "requestId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "description": "Gateway request identifier."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "description": "Business status. OK indicates success."
+                      },
+                      "message": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "description": "Business message."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "request_id": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "description": "Source request identifier."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "detectId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Detection identifier."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "releaseVersion": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Operation release."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dataVersion": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Trademark data version."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "mode": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Mode used.",
+                                "enum": [
+                                  "smart",
+                                  "fast"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "riskMode": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Risk policy applied.",
+                                "enum": [
+                                  "balanced",
+                                  "strict",
+                                  "full"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "fallbackReason": {
+                            "anyOf": [
+                              {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Reason for falling back to rules, when available."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "textTrademarkRadar": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "description": "Overall signal: 0 low, 1 review, 2 high.",
+                                "enum": [
+                                  0,
+                                  1,
+                                  2
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "coverage": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "requestedRegions": {
+                                    "anyOf": [
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Normalized requested jurisdictions."
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "supportedRegions": {
+                                    "anyOf": [
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Requested jurisdictions with text detection coverage."
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "profileOnlyRegions": {
+                                    "anyOf": [
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Requested jurisdictions with registry profiles only."
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "uncoveredRegions": {
+                                    "anyOf": [
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Requested jurisdictions without coverage."
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "covered": {
+                                    "anyOf": [
+                                      {
+                                        "type": "boolean",
+                                        "description": "At least one requested jurisdiction has detection or registry coverage."
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "note": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "description": "Coverage or fallback explanation."
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "data": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "trademarkName": {
+                                      "type": "string",
+                                      "description": "Name matched in the registry."
+                                    },
+                                    "holder": {
+                                      "type": "string",
+                                      "description": "Rights holder."
+                                    },
+                                    "matchedText": {
+                                      "type": "string",
+                                      "description": "Normalized match."
+                                    },
+                                    "region": {
+                                      "type": "string",
+                                      "description": "Jurisdiction code. EM represents the EU."
+                                    },
+                                    "trademarksStatus": {
+                                      "type": "string",
+                                      "description": "Aggregate status. Priority is active, pending, ended, then unknown."
+                                    },
+                                    "regionStatus": {
+                                      "type": "string",
+                                      "description": "Status in the result jurisdiction. Name-level status uses the aggregate source."
+                                    },
+                                    "registrationNumber": {
+                                      "type": "string",
+                                      "description": "Registration number as a string with leading zeros preserved."
+                                    },
+                                    "applicationNumber": {
+                                      "type": "string",
+                                      "description": "Application number as a string with leading zeros preserved."
+                                    },
+                                    "isFamous": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Famous-brand proxy flag."
+                                    },
+                                    "isAmazonBrand": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Amazon brand proxy flag."
+                                    },
+                                    "isCompatibility": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Compatibility context flag."
+                                    },
+                                    "isCommonSense": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Generic or low-signal term flag."
+                                    },
+                                    "isActiveHolder": {
+                                      "type": "null",
+                                      "description": "Reserved for holder activity information."
+                                    },
+                                    "riskLevel": {
+                                      "type": "string",
+                                      "description": "Risk classification.",
+                                      "enum": [
+                                        "high",
+                                        "medium",
+                                        "low"
+                                      ]
+                                    },
+                                    "matchTier": {
+                                      "type": "string",
+                                      "description": "Match granularity.",
+                                      "enum": [
+                                        "full",
+                                        "phrase",
+                                        "token",
+                                        "fuzzy"
+                                      ]
+                                    },
+                                    "score": {
+                                      "type": "integer",
+                                      "description": "Current risk score."
+                                    },
+                                    "highestModeScore": {
+                                      "type": "integer",
+                                      "description": "Compatibility score with the same value as score."
+                                    },
+                                    "niceClass": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "code": {
+                                            "type": "string",
+                                            "description": "Nice class code."
+                                          },
+                                          "full_name": {
+                                            "type": "string",
+                                            "description": "Nice class title."
+                                          }
+                                        }
+                                      },
+                                      "description": "Nice classification entries."
+                                    },
+                                    "originalTextMatches": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Matching excerpts from the submitted text."
+                                    },
+                                    "riskVisibility": {
+                                      "type": "string",
+                                      "description": "Risk candidate or match evidence only.",
+                                      "enum": [
+                                        "risk",
+                                        "evidence_only"
+                                      ]
+                                    }
+                                  }
+                                },
+                                "description": "Deduplicated registration-level matches."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "total": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "description": "Number of registration-level matches before truncation."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "riskCandidates": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "trademarkName": {
+                                      "type": "string",
+                                      "description": "Name matched in the registry."
+                                    },
+                                    "holder": {
+                                      "type": "string",
+                                      "description": "Rights holder."
+                                    },
+                                    "matchedText": {
+                                      "type": "string",
+                                      "description": "Normalized match."
+                                    },
+                                    "region": {
+                                      "type": "string",
+                                      "description": "Jurisdiction code. EM represents the EU."
+                                    },
+                                    "trademarksStatus": {
+                                      "type": "string",
+                                      "description": "Aggregate status. Priority is active, pending, ended, then unknown."
+                                    },
+                                    "regionStatus": {
+                                      "type": "string",
+                                      "description": "Status in the result jurisdiction. Name-level status uses the aggregate source."
+                                    },
+                                    "registrationNumber": {
+                                      "type": "string",
+                                      "description": "Registration number as a string with leading zeros preserved."
+                                    },
+                                    "applicationNumber": {
+                                      "type": "string",
+                                      "description": "Application number as a string with leading zeros preserved."
+                                    },
+                                    "isFamous": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Famous-brand proxy flag."
+                                    },
+                                    "isAmazonBrand": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Amazon brand proxy flag."
+                                    },
+                                    "isCompatibility": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Compatibility context flag."
+                                    },
+                                    "isCommonSense": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Generic or low-signal term flag."
+                                    },
+                                    "isActiveHolder": {
+                                      "type": "null",
+                                      "description": "Reserved for holder activity information."
+                                    },
+                                    "riskLevel": {
+                                      "type": "string",
+                                      "description": "Risk classification.",
+                                      "enum": [
+                                        "high",
+                                        "medium",
+                                        "low"
+                                      ]
+                                    },
+                                    "matchTier": {
+                                      "type": "string",
+                                      "description": "Match granularity.",
+                                      "enum": [
+                                        "full",
+                                        "phrase",
+                                        "token",
+                                        "fuzzy"
+                                      ]
+                                    },
+                                    "score": {
+                                      "type": "integer",
+                                      "description": "Current risk score."
+                                    },
+                                    "highestModeScore": {
+                                      "type": "integer",
+                                      "description": "Compatibility score with the same value as score."
+                                    },
+                                    "niceClass": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "code": {
+                                            "type": "string",
+                                            "description": "Nice class code."
+                                          },
+                                          "full_name": {
+                                            "type": "string",
+                                            "description": "Nice class title."
+                                          }
+                                        }
+                                      },
+                                      "description": "Nice classification entries."
+                                    },
+                                    "originalTextMatches": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Matching excerpts from the submitted text."
+                                    },
+                                    "registrationNumbers": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Registration numbers as strings."
+                                    },
+                                    "applicationNumbers": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Application numbers as strings."
+                                    },
+                                    "regions": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Jurisdictions represented in the candidate."
+                                    },
+                                    "numberCount": {
+                                      "type": "integer",
+                                      "description": "Total associated numbers."
+                                    },
+                                    "ownerCount": {
+                                      "type": "integer",
+                                      "description": "Number of rights holders."
+                                    },
+                                    "liveRegistrationCount": {
+                                      "type": "integer",
+                                      "description": "Number of active records."
+                                    },
+                                    "statusCounts": {
+                                      "type": "object",
+                                      "description": "Counts by legal status.",
+                                      "additionalProperties": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "statusSummary": {
+                                      "type": "string",
+                                      "description": "Summary of status counts."
+                                    },
+                                    "ownerDistribution": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object"
+                                      },
+                                      "description": "Rights-holder counts and shares."
+                                    },
+                                    "mixedOwners": {
+                                      "type": "boolean",
+                                      "description": "Whether the candidate has multiple rights holders."
+                                    },
+                                    "niceClassDistribution": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object"
+                                      },
+                                      "description": "Nice class counts and shares."
+                                    },
+                                    "numberDetails": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "region": {
+                                            "type": "string",
+                                            "description": "Number jurisdiction."
+                                          },
+                                          "registrationNumber": {
+                                            "type": "string",
+                                            "description": "Number with leading zeros preserved."
+                                          },
+                                          "numberType": {
+                                            "type": "string",
+                                            "description": "Number kind, such as registered."
+                                          },
+                                          "status": {
+                                            "type": "string",
+                                            "description": "Legal status."
+                                          },
+                                          "statusLabel": {
+                                            "type": "string",
+                                            "description": "Human-readable legal status."
+                                          },
+                                          "applicationNumber": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "description": "Application number with leading zeros preserved."
+                                          },
+                                          "holder": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "description": "Rights holder. A derived GB number may inherit its source holder."
+                                          },
+                                          "niceClass": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "code": {
+                                                  "type": "string",
+                                                  "description": "Nice class code."
+                                                },
+                                                "full_name": {
+                                                  "type": "string",
+                                                  "description": "Nice class title."
+                                                }
+                                              }
+                                            },
+                                            "description": "Nice classification entries."
+                                          }
+                                        }
+                                      },
+                                      "description": "Number-level details, when requested."
+                                    }
+                                  }
+                                },
+                                "description": "Risk-ranked names, grouped by trademark name."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "matchedEvidence": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "trademarkName": {
+                                      "type": "string",
+                                      "description": "Name matched in the registry."
+                                    },
+                                    "holder": {
+                                      "type": "string",
+                                      "description": "Rights holder."
+                                    },
+                                    "matchedText": {
+                                      "type": "string",
+                                      "description": "Normalized match."
+                                    },
+                                    "region": {
+                                      "type": "string",
+                                      "description": "Jurisdiction code. EM represents the EU."
+                                    },
+                                    "trademarksStatus": {
+                                      "type": "string",
+                                      "description": "Aggregate status. Priority is active, pending, ended, then unknown."
+                                    },
+                                    "regionStatus": {
+                                      "type": "string",
+                                      "description": "Status in the result jurisdiction. Name-level status uses the aggregate source."
+                                    },
+                                    "registrationNumber": {
+                                      "type": "string",
+                                      "description": "Registration number as a string with leading zeros preserved."
+                                    },
+                                    "applicationNumber": {
+                                      "type": "string",
+                                      "description": "Application number as a string with leading zeros preserved."
+                                    },
+                                    "isFamous": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Famous-brand proxy flag."
+                                    },
+                                    "isAmazonBrand": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Amazon brand proxy flag."
+                                    },
+                                    "isCompatibility": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Compatibility context flag."
+                                    },
+                                    "isCommonSense": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "description": "Generic or low-signal term flag."
+                                    },
+                                    "isActiveHolder": {
+                                      "type": "null",
+                                      "description": "Reserved for holder activity information."
+                                    },
+                                    "riskLevel": {
+                                      "type": "string",
+                                      "description": "Risk classification.",
+                                      "enum": [
+                                        "high",
+                                        "medium",
+                                        "low"
+                                      ]
+                                    },
+                                    "matchTier": {
+                                      "type": "string",
+                                      "description": "Match granularity.",
+                                      "enum": [
+                                        "full",
+                                        "phrase",
+                                        "token",
+                                        "fuzzy"
+                                      ]
+                                    },
+                                    "score": {
+                                      "type": "integer",
+                                      "description": "Current risk score."
+                                    },
+                                    "highestModeScore": {
+                                      "type": "integer",
+                                      "description": "Compatibility score with the same value as score."
+                                    },
+                                    "niceClass": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "code": {
+                                            "type": "string",
+                                            "description": "Nice class code."
+                                          },
+                                          "full_name": {
+                                            "type": "string",
+                                            "description": "Nice class title."
+                                          }
+                                        }
+                                      },
+                                      "description": "Nice classification entries."
+                                    },
+                                    "originalTextMatches": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Matching excerpts from the submitted text."
+                                    },
+                                    "registrationNumbers": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Registration numbers as strings."
+                                    },
+                                    "applicationNumbers": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Application numbers as strings."
+                                    },
+                                    "regions": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Jurisdictions represented in the candidate."
+                                    },
+                                    "numberCount": {
+                                      "type": "integer",
+                                      "description": "Total associated numbers."
+                                    },
+                                    "ownerCount": {
+                                      "type": "integer",
+                                      "description": "Number of rights holders."
+                                    },
+                                    "liveRegistrationCount": {
+                                      "type": "integer",
+                                      "description": "Number of active records."
+                                    },
+                                    "statusCounts": {
+                                      "type": "object",
+                                      "description": "Counts by legal status.",
+                                      "additionalProperties": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "statusSummary": {
+                                      "type": "string",
+                                      "description": "Summary of status counts."
+                                    },
+                                    "ownerDistribution": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object"
+                                      },
+                                      "description": "Rights-holder counts and shares."
+                                    },
+                                    "mixedOwners": {
+                                      "type": "boolean",
+                                      "description": "Whether the candidate has multiple rights holders."
+                                    },
+                                    "niceClassDistribution": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object"
+                                      },
+                                      "description": "Nice class counts and shares."
+                                    },
+                                    "numberDetails": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "region": {
+                                            "type": "string",
+                                            "description": "Number jurisdiction."
+                                          },
+                                          "registrationNumber": {
+                                            "type": "string",
+                                            "description": "Number with leading zeros preserved."
+                                          },
+                                          "numberType": {
+                                            "type": "string",
+                                            "description": "Number kind, such as registered."
+                                          },
+                                          "status": {
+                                            "type": "string",
+                                            "description": "Legal status."
+                                          },
+                                          "statusLabel": {
+                                            "type": "string",
+                                            "description": "Human-readable legal status."
+                                          },
+                                          "applicationNumber": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "description": "Application number with leading zeros preserved."
+                                          },
+                                          "holder": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "description": "Rights holder. A derived GB number may inherit its source holder."
+                                          },
+                                          "niceClass": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "code": {
+                                                  "type": "string",
+                                                  "description": "Nice class code."
+                                                },
+                                                "full_name": {
+                                                  "type": "string",
+                                                  "description": "Nice class title."
+                                                }
+                                              }
+                                            },
+                                            "description": "Nice classification entries."
+                                          }
+                                        }
+                                      },
+                                      "description": "Number-level details, when requested."
+                                    }
+                                  }
+                                },
+                                "description": "Matches for human verification."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dataTruncated": {
+                            "anyOf": [
+                              {
+                                "type": "boolean",
+                                "description": "Registration-level limit reached."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "riskCandidatesTruncated": {
+                            "anyOf": [
+                              {
+                                "type": "boolean",
+                                "description": "Name-level limit reached."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "matchedEvidenceTruncated": {
+                            "anyOf": [
+                              {
+                                "type": "boolean",
+                                "description": "Evidence limit reached."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "data"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code": {
+            "description": "0 means accepted or successful; nonzero is a platform error.",
+            "type": "integer"
+          },
+          "msg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ts": {
+            "description": "Epoch milliseconds.",
+            "type": "string"
+          },
+          "time": {
+            "description": "Server local time: yyyy-MM-dd HH:mm:ss.",
+            "type": "string"
+          },
+          "cost": {
+            "description": "Elapsed milliseconds, never credits; -1 outside web requests.",
+            "type": "string"
+          },
+          "traceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "requestExample": {
+        "productTitle": "EXAMPLE Running Shoes",
+        "regions": [
+          "US",
+          "EM"
+        ]
+      },
+      "responseExample": {
+        "data": {
+          "upstreamRequestId": "example-request",
+          "data": {
+            "code": "OK",
+            "message": "success",
+            "request_id": "example-request",
+            "data": {
+              "detectId": "example-detection",
+              "mode": "smart",
+              "riskMode": "balanced",
+              "textTrademarkRadar": 1,
+              "coverage": {
+                "requestedRegions": [
+                  "US",
+                  "EM"
+                ],
+                "supportedRegions": [
+                  "US",
+                  "EM"
+                ],
+                "profileOnlyRegions": [],
+                "uncoveredRegions": [],
+                "covered": true
+              },
+              "data": [
+                {
+                  "trademarkName": "EXAMPLE",
+                  "registrationNumber": "0123456",
+                  "applicationNumber": "0678901",
+                  "region": "EM",
+                  "riskVisibility": "risk"
+                }
+              ],
+              "total": 1,
+              "riskCandidates": [
+                {
+                  "trademarkName": "EXAMPLE",
+                  "registrationNumbers": [
+                    "0123456"
+                  ],
+                  "numberDetails": [
+                    {
+                      "registrationNumber": "0123456",
+                      "region": "EM"
+                    }
+                  ]
+                }
+              ],
+              "matchedEvidence": [
+                {
+                  "trademarkName": "EXAMPLE",
+                  "matchedText": "EXAMPLE"
+                }
+              ],
+              "dataTruncated": false,
+              "riskCandidatesTruncated": false,
+              "matchedEvidenceTruncated": false
+            }
+          }
+        },
+        "code": 0,
+        "msg": "ok",
+        "ts": "0",
+        "time": "2026-01-01 00:00:00",
+        "cost": "-1",
+        "traceId": null
+      }
+    },
+    {
+      "id": "field-reference",
+      "slug": "data-trademark-text-schema",
+      "summary": "Retrieve supported jurisdictions, field definitions, detection limits and the current trademark data version.",
+      "method": "POST",
+      "gatewayPath": "/ai/trademarkTextSchema",
+      "upstreamPath": "scripts/trademark_text.py",
+      "publicPath": "/ai/trademarkTextSchema",
+      "mcpToolName": "nexscope_data_trademark_text_schema",
+      "mutation": false,
+      "callable": true,
+      "executionMode": "local-script",
+      "requiredInputs": [],
+      "requiredAnyGroups": [],
+      "optionalInputs": [],
+      "requestSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "responseSchema": {
+        "required": [
+          "code",
+          "msg",
+          "data",
+          "ts",
+          "time",
+          "cost",
+          "traceId"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "upstreamRequestId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "description": "Source request identifier."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "requestId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "description": "Gateway request identifier."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "description": "Business status. OK indicates success."
+                      },
+                      "message": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "description": "Business message."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "request_id": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "description": "Source request identifier."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "asset": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Data asset identifier."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "asset_code": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Data asset code."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "description": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Detection and result overview."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "release_version": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Operation release."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "data_version": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Trademark data version."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "not_supported": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Coverage limitations."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "scope_note": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "Scope and result usage."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "required_filters": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Detection input conditions."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "supported_regions": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Jurisdictions with text detection."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "profile_only_regions": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Jurisdictions with registry profiles only."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "unsupported_regions": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Uncovered jurisdictions."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "data_sources": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Source names."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "input_fields": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "description": "Field name."
+                                    },
+                                    "comment": {
+                                      "type": "string",
+                                      "description": "Field meaning."
+                                    }
+                                  }
+                                },
+                                "description": "Detector input definitions."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "candidate_fields": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "description": "Field name."
+                                    },
+                                    "comment": {
+                                      "type": "string",
+                                      "description": "Field meaning."
+                                    }
+                                  }
+                                },
+                                "description": "Name-level candidate definitions."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "data_fields": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "description": "Field name."
+                                    },
+                                    "comment": {
+                                      "type": "string",
+                                      "description": "Field meaning."
+                                    }
+                                  }
+                                },
+                                "description": "Registration-level result definitions."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "number_detail_fields": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "description": "Field name."
+                                    },
+                                    "comment": {
+                                      "type": "string",
+                                      "description": "Field meaning."
+                                    }
+                                  }
+                                },
+                                "description": "Number detail definitions."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "input_aliases": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "description": "Input alias mapping."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "smart_mode": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "description": "Smart mode defaults."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "risk_calibration": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "description": "Risk calibration rules."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "risk_ranking": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "description": "Risk ranking rules."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "limits": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "description": "Input and output limits."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "profile_hydration": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "description": "Registry detail enrichment."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "brand_dictionary": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "description": "Brand flag coverage."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "output_contract": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "version": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "description": "Output structure version."
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "region_coverage": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "region": {
+                                      "type": "string",
+                                      "description": "Jurisdiction code."
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "description": "Coverage status."
+                                    },
+                                    "note": {
+                                      "type": "string",
+                                      "description": "Coverage note."
+                                    }
+                                  }
+                                },
+                                "description": "Coverage by jurisdiction."
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "data"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code": {
+            "description": "0 means accepted or successful; nonzero is a platform error.",
+            "type": "integer"
+          },
+          "msg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ts": {
+            "description": "Epoch milliseconds.",
+            "type": "string"
+          },
+          "time": {
+            "description": "Server local time: yyyy-MM-dd HH:mm:ss.",
+            "type": "string"
+          },
+          "cost": {
+            "description": "Elapsed milliseconds, never credits; -1 outside web requests.",
+            "type": "string"
+          },
+          "traceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "requestExample": {},
+      "responseExample": {
+        "data": {
+          "upstreamRequestId": "example-request",
+          "data": {
+            "code": "OK",
+            "message": "success",
+            "request_id": "example-request",
+            "data": {
+              "release_version": "v1.0.4",
+              "output_contract": {
+                "version": "business_compact_v2"
+              },
+              "supported_regions": [
+                "US",
+                "EM",
+                "WO",
+                "CA",
+                "AU",
+                "GB",
+                "DE",
+                "CN",
+                "BR"
+              ],
+              "profile_only_regions": [
+                "RU"
+              ]
+            }
+          }
+        },
+        "code": 0,
+        "msg": "ok",
+        "ts": "0",
+        "time": "2026-01-01 00:00:00",
+        "cost": "-1",
+        "traceId": null
+      }
+    }
+  ]
+}
