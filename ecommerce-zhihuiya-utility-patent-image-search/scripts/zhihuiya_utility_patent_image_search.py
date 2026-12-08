@@ -165,6 +165,11 @@ def main():
     if not isinstance(params, dict):
         sys.exit("Params must be JSON object")
 
+    params.setdefault("patentType", "U")
+    params.setdefault("model", 4)
+    if params["patentType"] != "U" or type(params["model"]) is not int or params["model"] not in (3, 4):
+        sys.exit("Utility model patent search requires patentType U and model 3 or 4.")
+
     result = load_cache(params) if use_cache else None
     if result is None:
         result = call_api(params)

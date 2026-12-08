@@ -15,8 +15,8 @@ POST Body (JSON):
 | Parameter | Type | Required | Description |
 |------|------|------|------|
 | url | string | Yes | Image URL (maximum 1000 characters) |
-| patentType | string | Yes | Patent type: `U` (utility model patent); this Skill fixes it to `U` (gateway default `D`). |
-| model | integer | Yes | Image search model. Design patents: `1` (smart association, recommended), `2` (search this image); utility model patents: `3` (match shape), `4` (match shape/pattern/color, recommended) |
+| patentType | string | No | Defaults to `U` in this skill. The accepted type is `U` (utility model patent). |
+| model | integer | No | `3` matches shape. `4` matches shape, pattern, and color and is the default. |
 
 ### Optional Parameters
 
@@ -71,6 +71,12 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 | columns | array | Rendering column definitions |
 | type | string | Rendering style |
 | costToken | integer | Tokens consumed |
+| errcode | integer, string or null | Gateway status when supplied. |
+| errmsg | string | Gateway status or error message. |
+| errorCode | integer or string | Operation status when supplied. A value of 200 means success. |
+
+The script uses the Nexscope asset upload flow for local images and passes the resulting URL to image search. Cache metadata and client-side HTTP errors can be added by the script.
+
 
 ### Patent Record Fields (Each Record in `data`)
 

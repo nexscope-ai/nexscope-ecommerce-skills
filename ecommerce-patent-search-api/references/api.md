@@ -19,6 +19,7 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 - Package script: `scripts/zhihuiya_query_search_patent.py`
 - Required catalog inputs: `none cataloged`; the script takes one JSON argument whose `queryText` is required
 - Optional catalog inputs: `cliArgs`
+- Optional request sorting: each `sort` item must include `field` (`PBDT_YEARMONTHDAY`, `APD_YEARMONTHDAY`, `ISD`, or `SCORE`) and `order` (`DESC` or `ASC`).
 
 The request uses `limit` (1–1000, default 10) and `offset` (0–19,999, default 0), with `limit + offset <= 20,000`; it does not use `pageNum` or `pageSize`. The business response contains `total` (this page), `allRecordsCount` (all matches), `data[]` (`patentId`, `pn`, `title`, `apdt`, `pbdt`, `apno`, `authority`, `inventor`, `originalAssignee`, `currentAssignee`), plus rendering `columns` and `type`. Dates `apdt` and `pbdt` are integers in YYYYMMDD form.
 

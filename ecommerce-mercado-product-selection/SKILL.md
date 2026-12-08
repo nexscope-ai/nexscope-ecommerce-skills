@@ -1,6 +1,6 @@
 ﻿---
 name: ecommerce.mercado-product-selection
-description: Mercado Libre product selection data query and analysis via the Nexscope gateway, covering 24 tools for products, catalog, keywords, categories, trends, sellers, reviews, exchange rates, and plan usage across Mexico, Brazil, Argentina, Chile, and Colombia sites. Triggered by: Mercado Libre, MercadoLibre, product selection, product search, category trends, hot keywords, reverse traffic keywords, seller search, review search, exchange rate, plan usage, Lanjing, Mercado product research.
+description: Mercado Libre product selection data query and analysis via the Nexscope gateway, covering 23 tools for products, catalog, keywords, categories, trends, sellers, reviews, and exchange rates across Mexico, Brazil, Argentina, Chile, and Colombia sites. Triggered by: Mercado Libre, MercadoLibre, product selection, product search, category trends, hot keywords, reverse traffic keywords, seller search, review search, exchange rate, Lanjing, Mercado product research.
 ---
 
 # Lanjing Mercado Libre Product Selection
@@ -31,17 +31,17 @@ This skill queries Mercado Libre product, catalog, keyword, category, trend, sel
 | Category brand, item, seller, new item, price, sales, sold-history, statistics, warehouse distribution | `trendBrandTopBrand`, `trendBrandTopItem`, `trendBrandTopSeller`, `trendNewItems`, `trendPrice`, `trendSale`, `trendSoldHis`, `trendStatistical`, `trendStoreInventoryType` |
 | Seller search | `sellerSearch` |
 | Product reviews | `reviewSearch` |
-| Exchange rate and package usage | `rateInfo`, `myUsage` |
+| Exchange rate | `rateInfo` |
 
-Free tools: `categorySearch`, `categorySmallSearch`, `reviewSearch`, `rateInfo`, `myUsage`. All others are paid.
+Free tools: `categorySearch`, `categorySmallSearch`, `reviewSearch`, `rateInfo`. All others are paid.
 
 ## Parameter Guide
 
-- `toolName` (string, required): one of the 24 tools above.
+- `toolName` (string, required): one of the 23 tools above.
 - `arguments` (object, required): the tool's parameter object. Must be a JSON object, not an array/string/number. The backend strips `uId`/`uid`/`memberId` and trims empty values.
 - Sites: `MLM` (Mexico), `MLB` (Brazil), `MLA` (Argentina), `MLC` (Chile), `MCO` (Colombia -- only for tools whose reference explicitly lists it).
 - When the user gives a category name instead of a `categoryId`, call `categorySearch` or `categorySmallSearch` first, then use the returned category ID for paid trend/product/catalog tools.
-- `reviewSearch` takes `itemId` only (no `siteId`). `myUsage` takes `{}`.
+- `reviewSearch` takes `itemId` only (no `siteId`).
 - For broad research questions, narrow paid calls with site, category, keyword, date/month, pagination, price, sales, or sorting filters. Avoid exploratory paid calls not anchored to the user's goal.
 
 ## API Invocation
@@ -72,9 +72,6 @@ python scripts/mercado_product_selection.py '{"toolName":"categorySearch","argum
 
 # Paid: product detail for a real MLM item
 python scripts/mercado_product_selection.py '{"toolName":"itemInfo","arguments":{"siteId":"MLM","itemId":"MLM4979447466"}}'
-
-# Free: my plan usage (no arguments)
-python scripts/mercado_product_selection.py '{"toolName":"myUsage","arguments":{}}'
 
 # Paid: monthly hot keywords for Brazil, 2026-06
 python scripts/mercado_product_selection.py '{"toolName":"keywordMonthSearch","arguments":{"siteId":"MLB","runMonth":"202606"}}'
@@ -108,7 +105,7 @@ On PowerShell, wrap the JSON in single quotes the same way; if quoting is troubl
 | "Category trends", "New product opportunities", "Sales distribution", "Brand rankings" | Resolve `categoryId`, then use a `trend*` tool |
 | "Shop", "Seller" | Use `sellerSearch` |
 | "Reviews" | Use `reviewSearch` |
-| "Exchange rate", "Plan usage" | Use `rateInfo` or `myUsage` |
+| "Exchange rate" | Use `rateInfo` |
 
 ## API Key request rate
 

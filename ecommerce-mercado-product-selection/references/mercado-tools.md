@@ -35,7 +35,6 @@ The `/lingdong/call` route accepts this request shape:
 - `sellerSearch`
 - `reviewSearch`
 - `rateInfo`
-- `myUsage`
 
 ## Argument fields
 
@@ -115,5 +114,4 @@ The union of argument field names documented by the source contract is:
 - `siteId` commonly accepts `MLM`, `MLB`, `MLA`, `MLC`, or `MCO`, depending on the operation.
 - `pageNo` starts at 1; `pageSize` commonly defaults to 50.
 - Date and month values preserve the operation-specific formats, such as `YYYY-MM-DD`, `YYYYMMDD`, and `YYYYMM`.
-- `myUsage` accepts an empty `arguments` object.
 - The response is returned unchanged by the client.

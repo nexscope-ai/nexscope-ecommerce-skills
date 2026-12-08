@@ -63,9 +63,8 @@ The following required fields come from the backend `LingdongToolDefinition` con
 | `sellerSearch` | Yes | `siteId` | Store search |
 | `reviewSearch` | No | `itemId` | Query product reviews |
 | `rateInfo` | No | `siteId` | Exchange rate query |
-| `myUsage` | No | None | Query plan usage |
 
-Free tools: `categorySearch`, `categorySmallSearch`, `reviewSearch`, `rateInfo`, `myUsage`. Paid tools: all tools except the free ones. The current backend policy is that each paid tool call returns a fixed `costToken = 16000`, and will not be free even if results are empty.
+Free tools: `categorySearch`, `categorySmallSearch`, `reviewSearch`, `rateInfo`. Paid tools: all tools except the free ones. The current backend policy is that each paid tool call returns a fixed `costToken = 16000`, and will not be free even if results are empty.
 
 ## Site IDs
 
@@ -95,16 +94,16 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 
 ## Response Structure
 
-Normal response example (using `myUsage` as an example; most Lanjing tools return business results as text, and `data` is often a string):
+Normal response example (using `categorySearch` as an example; most tools return business results as text, and `data` is often a string):
 
 ```json
 {
   "type": "rawMcpToolResult",
-  "toolName": "myUsage",
+  "toolName": "categorySearch",
   "charged": false,
-  "data": "=== My Plan & Usage ===\n...",
+  "data": "Category search results\n...",
   "rawResponse": {},
-  "contentText": "\"=== My Plan & Usage ===\\n...\"",
+  "contentText": "\"Category search results\\n...\"",
   "textParsedAsJson": true,
   "costToken": 0,
   "costTime": 308
@@ -116,7 +115,7 @@ Normal response example (using `myUsage` as an example; most Lanjing tools retur
 | `type` | Currently usually `rawMcpToolResult`. |
 | `toolName` | The actual Lanjing tool name that was called. |
 | `charged` | Whether this tool is paid. |
-| `data` | Business data unpacked from MCP `content.text`. Most Lanjing tools return results as **text** (category lists, product fields, plan usage, etc. are all formatted text), so `data` is often a string; it is only parsed into the corresponding structure when the upstream returns a JSON array/object. |
+| `data` | Business data unpacked from MCP `content.text`. Most Lanjing tools return results as **text** (category lists, product fields, and exchange rates are all formatted text), so `data` is often a string; it is only parsed into the corresponding structure when the upstream returns a JSON array/object. |
 | `rawResponse` | Raw result from MCP `tools/call`; the current gateway returns an empty object `{}` (the raw result is not exposed to the Skill; use `contentText`/`data` when the raw text is needed). |
 | `contentText` | The concatenated original text from MCP text content. |
 | `textParsedAsJson` | Whether `contentText` was successfully parsed as JSON (also true when text is wrapped as a JSON string, in which case `data` is still a string). |
@@ -130,16 +129,13 @@ The entry script uses the official template as the sole reference: copy the temp
 
 ```bash
 # Free tool: search Mexican categories by name
-python scripts/nexscope_lanjing_mercado_product_selection.py '{"toolName":"categorySearch","arguments":{"siteId":"MLM","searchText":"Auriculares"}}'
+python scripts/mercado_product_selection.py '{"toolName":"categorySearch","arguments":{"siteId":"MLM","searchText":"Auriculares"}}'
 
 # Paid tool: real MLM product details
-python scripts/nexscope_lanjing_mercado_product_selection.py '{"toolName":"itemInfo","arguments":{"siteId":"MLM","itemId":"MLM4979447466"}}'
-
-# Free tool: plan usage (no parameters)
-python scripts/nexscope_lanjing_mercado_product_selection.py '{"toolName":"myUsage","arguments":{}}'
+python scripts/mercado_product_selection.py '{"toolName":"itemInfo","arguments":{"siteId":"MLM","itemId":"MLM4979447466"}}'
 
 # Force full print to stdout (also saves to disk)
-python scripts/nexscope_lanjing_mercado_product_selection.py '{"toolName":"myUsage","arguments":{}}' --inline
+python scripts/mercado_product_selection.py '{"toolName":"categorySearch","arguments":{"siteId":"MLM","searchText":"Headphones"}}' --inline
 ```
 
 Output strategy: when response body <= 8 KB, save to disk and print in full; when > 8 KB, save to disk and print only a summary (top-level fields, `total`/`costToken` counts, max list field length + first 3 samples). Duplicate requests within 24h hit the cache, with output containing `Cache hit`.

@@ -43,7 +43,7 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 | data[].simpleLegalStatus | array | Simple legal status. Options: Inactive, Active, Pending, Undetermined, PCT designated period, PCT designated expiration |
 | data[].legalStatus | array | Legal status. Options: Published, Examining, Granted, Double, Abandoned-Undetermined, Abandoned-Voluntarily, Abandoned-Deemed, Withdrawn-Undetermined, Withdrawn-Voluntarily, Withdrawn-Deemed, Rejected, Revoked, Expired, Non-Payment, Restoration, Ceased, P-Revoked, Discontinuation, PCT published, PCT entering(designated period), PCT entering(designated expiration), PCT unentered |
 | data[].eventStatus | array | Legal events. Options: Transfer, License, Pledge, Trust, Opposition, Re-examination, Customs, Litigation, Preservation, Invalid-procedure, Oral-procedure, Declassification, Double application |
-| data[].legalDate | integer | Legal status update date (timestamp) |
+| data[].legalDate | integer | Legal status update date as an eight-digit YYYYMMDD integer. Keep unrecognized values as returned. |
 | columns | array | Column definitions for rendering |
 | costToken | integer | Tokens consumed |
 | type | string | Render style |

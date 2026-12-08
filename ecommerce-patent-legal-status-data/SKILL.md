@@ -57,7 +57,7 @@ The Nexscope Patent Legal Status tool returns three layers of legal information 
 | simpleLegalStatus | High-level status: Active, Inactive, Pending, Undetermined, PCT designated period, PCT designated expiration |
 | legalStatus | Detailed lifecycle status (Published, Examining, Granted, Abandoned, Withdrawn, Rejected, Expired, Revoked, Ceased, etc.) |
 | eventStatus | Legal events (Transfer, License, Pledge, Opposition, Litigation, Re-examination, etc.) |
-| legalDate | Date of the most recent legal status update |
+| legalDate | Eight-digit legal status update date (YYYYMMDD) |
 
 ## Usage Examples
 
@@ -81,7 +81,7 @@ Check if patent US10000000B1 is expired, revoked, or still in force.
 1. **Present data clearly**: Show results in a structured table. Include the publication number, simple legal status, detailed legal status, and legal events for each patent.
 2. **Translate status values**: When the user's language preference is clear, present status labels in that language while keeping the canonical English value in parentheses for precision.
 3. **Highlight key findings**: If the user is checking validity, prominently state whether each patent is Active, Inactive, or Pending at the top of the response.
-4. **Legal date context**: When `legalDate` is available, include it so users know how recent the status information is.
+4. **Legal date context**: Display a valid `legalDate` as YYYY-MM-DD. For other values, show the original value and indicate the format is unconfirmed.
 5. **Error handling**: If the query fails or returns no results, explain the possible reasons (invalid patent number format, patent not found in database) and suggest the user double-check the input.
 6. **Single patent result**: Results contain a single patent's data.
 

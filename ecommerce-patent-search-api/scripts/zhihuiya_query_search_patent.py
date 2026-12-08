@@ -308,6 +308,19 @@ def main():
         print(f"Invalid parameter format: {e}", file=sys.stderr)
         sys.exit(1)
 
+    if not isinstance(params, dict):
+        sys.exit("Parameters must be a JSON object.")
+    if "sort" in params:
+        sort = params["sort"]
+        fields = ("PBDT_YEARMONTHDAY", "APD_YEARMONTHDAY", "ISD", "SCORE")
+        if not isinstance(sort, list) or any(
+            not isinstance(entry, dict)
+            or entry.get("field") not in fields
+            or entry.get("order") not in ("DESC", "ASC")
+            for entry in sort
+        ):
+            sys.exit("Each sort item requires a supported field and order (DESC or ASC).")
+
     cache_path = _cache_path(params)
     result = _load_cache(cache_path) if use_cache else None
     if result is None:
