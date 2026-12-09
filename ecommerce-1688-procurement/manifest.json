@@ -1,6 +1,6 @@
 {
-  "name": "ecommerce-1688-procurement",
-  "version": "1.0.5",
+  "name": "ecommerce.1688-procurement",
+  "version": "1.0.6",
   "description": "Manage authorized 1688 procurement, orders, logistics and invoices through Nexscope.",
   "triggers": [
     "1688 procurement",
@@ -24,6 +24,8 @@
     "scripts/invoice_apply.py",
     "scripts/logistics.py",
     "scripts/logistics_trace.py",
+    "scripts/order_detail.py",
+    "scripts/order_list.py",
     "scripts/order_preview.py",
     "scripts/order_status.py",
     "scripts/payment_url.py",

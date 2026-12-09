@@ -6,6 +6,8 @@ All operations are POST JSON to `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/al
 
 Every operation except `authorizeUrl` and `authorizedStores` is preceded by `authorizedStores`. At least one store must have `status=ACTIVE` and `expired=false`. OAuth token refresh belongs to the backend. Only unavailable authorization requires reauthorization; never display tokens or expiry timestamps.
 
+One Nexscope user can authorize multiple buyer accounts. `authorizedStores` returns each active account's stable `buyerAccountId` and `isDefault`. Add a buyer with `authorizeUrl` plus `createNew=true`; reauthorize a selected buyer with its `buyerAccountId`; omit both fields to reauthorize the original default. `createNew` and `buyerAccountId` cannot be combined. Every other operation accepts an optional `buyerAccountId`; omit it to use the original default buyer. The Skill precheck verifies that exact buyer. An unknown or foreign ID does not fall back to the default. `accountName` is a display label, and seller filters only narrow orders within the selected buyer.
+
 Complete browser authorization within 10 minutes of requesting the URL. If authorization fails or the link expires, request a new URL, complete OAuth and check `authorizedStores` again. The redirect alone is not proof of authorization. The `authorizedStores` precheck is a separate billable public call in addition to the requested operation; internal token exchange and refresh do not create extra public calls.
 
 Before previewing or placing an order, bind Alipay to the same authorized 1688 buyer account on 1688. OAuth authorization and `authorizedStores` do not verify this payment setup. `BUYER_NOT_BIND_ALIPAY` means the buyer must complete binding on 1688 before another preview; never request Alipay credentials in chat or API parameters.
@@ -24,8 +26,8 @@ Use data only within the scope of your authorization and in accordance with appl
 
 | Operation | Script | Request |
 |---|---|---|
-| `authorizeUrl` | `authorize_url.py` | Required nonblank string `accountName`, a buyer-account display name |
-| `authorizedStores` | `authorized_stores.py` | `{}`; current user's authorized accounts |
+| `authorizeUrl` | `authorize_url.py` | Required nonblank string `accountName`; optional `createNew` or `buyerAccountId` (not both) |
+| `authorizedStores` | `authorized_stores.py` | `{}`; current user's authorized accounts with `buyerAccountId` and `isDefault` |
 | `receiveAddressList` | `receive_address_list.py` | `{}`; current user's addresses |
 | `sku` | `sku.py` | Required `offerId`, a positive decimal ID string |
 | `orderPreview` | `order_preview.py` | `addressId` or `addressParam`, nonempty `cargoParamList`, `flow`; details below |
@@ -38,6 +40,10 @@ Use data only within the scope of your authorization and in accordance with appl
 | `cancelOrder` | `cancel_order.py` | Required `aliOrderId`; JSON boolean `confirmCancel: true`; optional `cancelReason`, `remark` |
 | `invoiceAmount` | `invoice_amount.py` | Nonempty `orderIds` array of positive decimal ID strings |
 | `invoiceApply` | `invoice_apply.py` | Nonempty `invoiceApplyModelList`; JSON boolean `confirmApplyInvoice: true` |
+| `orderList` | `order_list.py` | Optional `page`, `pageSize`, seller filters and `buyerAccountId`; one buyer per call |
+| `orderDetail` | `order_detail.py` | Required `aliOrderId` and optional `buyerAccountId` |
+
+All buyer operations except `authorizeUrl` and `authorizedStores` accept the optional single `buyerAccountId`. It is an internal Nexscope selector and is never sent to 1688. Omit it for the default buyer.
 
 All order/product IDs remain strings to preserve precision. Use the returned `orderId` in the specific request field each operation expects; do not replace `aliOrderId` with `orderId`.
 

@@ -1,6 +1,6 @@
 ---
-name: ecommerce-1688-procurement
-description: Assist with authorized 1688 procurement through Nexscope, including OAuth authorization, addresses, SKUs, order previews, confirmed order creation, payment links, order status, logistics, cancellation, receipt confirmation and invoices. Use when users ask to buy on 1688, manage a 1688 order, authorize a buyer account or request an invoice. Use ecommerce-1688-search-by-image for product discovery.
+name: ecommerce.1688-procurement
+description: Assist with authorized 1688 procurement through Nexscope, including OAuth authorization, addresses, SKUs, order previews, confirmed order creation, payment links, order status, logistics, cancellation, receipt confirmation and invoices. Use when users ask to buy on 1688, manage a 1688 order, authorize a buyer account or request an invoice. Use ecommerce.1688-search-by-image for product discovery.
 ---
 
 # 1688 Procurement
@@ -21,7 +21,7 @@ After authorization, remind the buyer to bind Alipay to the same 1688 buyer acco
 
 ## Invocation
 
-- All 14 operations use `POST /api/v1/tools/research/alibaba1688/<operation>`.
+- All 16 operations use `POST /api/v1/tools/research/alibaba1688/<operation>`.
 - Set `NEXSCOPE_API_KEY`; optional `NEXSCOPE_PROXY_BASE` defaults to `https://api.nexscope.ai`. Authentication is `Authorization: Bearer <NEXSCOPE_API_KEY>`.
 - Run `python scripts/<script>.py '<JSON parameters>' [--inline] [--save] [--no-save]`.
 - Windows: use `--payload-file request.json` or `--payload-env PAYLOAD` to avoid shell escaping.
@@ -51,21 +51,23 @@ python scripts/authorized_stores.py --payload-env PAYLOAD --inline
 | `cancel_order.py` | `cancelOrder` | Yes |
 | `invoice_amount.py` | `invoiceAmount` | No |
 | `invoice_apply.py` | `invoiceApply` | Yes |
+| `order_list.py` | `orderList` | No |
+| `order_detail.py` | `orderDetail` | No |
 
 ## Operating rules
 
-1. `authorizedStores` describes the current authenticated user's authorization. Continue only with `status=ACTIVE` and `expired=false`; a redirect alone is not proof. If unavailable, generate `authorizeUrl` with an account display name, let the user complete OAuth, then check again. Refresh is handled by the backend; do not collect tokens, callback codes or secrets.
-2. Authorized operations may be used independently. Do not force an existing order through the entire purchase sequence.
-3. Use live SKU information and a user-selected address. Check selling units, minimum quantities and specifications before previewing. SKU prices and stock are indicative; the preview determines availability, freight and final totals.
-4. Preview must explicitly succeed. Inspect every `previewResults[]` group; a failed group makes the overall `status=false`, and unknown status is not approval to create. Show each failure and stop order creation.
-5. Immediately before each of the five confirmed operations, restate the exact action and object in English and obtain separate explicit confirmation. An immediate “Confirm” response is sufficient after an unambiguous action summary; an earlier “continue” is not authorization for later actions. Set the corresponding JSON boolean internally only after confirmation, and pass it through to the API. Strings or numbers are not valid confirmation.
-6. Create with the same address, items, quantities and flow that were previewed. Ordinary procurement defaults internally to `general`; do not ask users to select technical flow names. Creation may partly succeed even when overall `success=false`: inspect `orderList[]` and `failedOfferList[]`, retain every successful child `orderId`, and reconcile before any new attempt.
-7. Getting a payment link requires its own confirmation. Return the link for the user to open manually; do not open it or pay automatically.
-8. Cancellation is not a refund. Check order state; do not use cancellation as a workaround for paid orders. Paid, shipped or completed orders require refund/after-sales handling on 1688. Do not repeat an already completed cancellation.
-9. Confirm receipt only for the exact order after the user confirms actual receipt. Treat receipt and invoice application as irreversible.
-10. Before invoicing, query `invoiceAmount`. Copy each eligible order's returned amount in cents unchanged into `invoiceApply`. Confirm the order, amount, invoice type and title; inspect every `successList` and `failedList` entry, including when top-level success is false. Treat `INVOICE_ALREADY_APPLIED` as already invoiced. Do not replay a mixed batch or request invoice reversal.
-11. Never automatically retry ambiguous writes. Reconcile order/invoice state before considering another user-approved attempt. Do not substitute another store or buyer when authorization fails.
-
+1. `authorizedStores` describes the current authenticated user's buyer accounts. Continue only when the selected buyer has `status=ACTIVE` and `expired=false`; a redirect alone is not proof. To add a buyer, call `authorizeUrl` with `createNew=true`; to reauthorize one, pass its `buyerAccountId`. Omit both for the original default buyer. `accountName` is only a label. Refresh is handled by the backend; do not collect tokens, callback codes or secrets.
+2. For every buyer operation, pass one `buyerAccountId` from `authorizedStores` to select a nondefault buyer. Omit it for `isDefault=true`. Never combine IDs, switch buyers on an authorization error, or use `sellerLoginId`/`sellerMemberId` to select a buyer. `orderList` queries one buyer per call; query buyers separately when the user asks for a combined view.
+3. Authorized operations may be used independently. Do not force an existing order through the entire purchase sequence.
+4. Use live SKU information and a user-selected address. Check selling units, minimum quantities and specifications before previewing. SKU prices and stock are indicative; the preview determines availability, freight and final totals.
+5. Preview must explicitly succeed. Inspect every `previewResults[]` group; a failed group makes the overall `status=false`, and unknown status is not approval to create. Show each failure and stop order creation.
+6. Immediately before each of the five confirmed operations, restate the exact action and object in English and obtain separate explicit confirmation. An immediate “Confirm” response is sufficient after an unambiguous action summary; an earlier “continue” is not authorization for later actions. Set the corresponding JSON boolean internally only after confirmation, and pass it through to the API. Strings or numbers are not valid confirmation.
+7. Create with the same address, items, quantities and flow that were previewed. Ordinary procurement defaults internally to `general`; do not ask users to select technical flow names. Creation may partly succeed even when overall `success=false`: inspect `orderList[]` and `failedOfferList[]`, retain every successful child `orderId`, and reconcile before any new attempt.
+8. Getting a payment link requires its own confirmation. Return the link for the user to open manually; do not open it or pay automatically.
+9. Cancellation is not a refund. Check order state; do not use cancellation as a workaround for paid orders. Paid, shipped or completed orders require refund/after-sales handling on 1688. Do not repeat an already completed cancellation.
+10. Confirm receipt only for the exact order after the user confirms actual receipt. Treat receipt and invoice application as irreversible.
+11. Before invoicing, query `invoiceAmount`. Copy each eligible order's returned amount in cents unchanged into `invoiceApply`. Confirm the order, amount, invoice type and title; inspect every `successList` and `failedList` entry, including when top-level success is false. Treat `INVOICE_ALREADY_APPLIED` as already invoiced. Do not replay a mixed batch or request invoice reversal.
+12. Never automatically retry ambiguous writes. Reconcile order/invoice state before considering another user-approved attempt. Do not substitute another store or buyer when authorization fails.
 ## Output and privacy
 
 Responses up to 8 KB print sanitized JSON without saving. Larger responses save under `<workspace>/nexscope/<YYYY-MM-DD>/<session>/data/` and print a summary. Workspace priority is the first `ACPX_WORKSPACES` directory, current directory, then home; temporary directories are excluded. `--save` or `NEXSCOPE_SKILL_SAVE_RESPONSE=1` forces saving; `--no-save` or `NEXSCOPE_SKILL_NO_SAVE=1` prevents saving. `--inline` prints the complete sanitized output without implicitly saving. Extract saved fields as needed instead of loading the whole file.

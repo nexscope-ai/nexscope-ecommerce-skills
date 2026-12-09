@@ -36,6 +36,8 @@ ENDPOINTS = {
     "cancelOrder": "/api/v1/tools/research/alibaba1688/cancelOrder",
     "invoiceAmount": "/api/v1/tools/research/alibaba1688/invoiceAmount",
     "invoiceApply": "/api/v1/tools/research/alibaba1688/invoiceApply",
+    "orderList": "/api/v1/tools/research/alibaba1688/orderList",
+    "orderDetail": "/api/v1/tools/research/alibaba1688/orderDetail",
 }
 
 CONFIRM_FIELDS = {
@@ -190,6 +192,18 @@ def validate_params(operation, params):
     if operation not in ENDPOINTS or not isinstance(params, dict):
         raise ValueError("Unknown operation or non-object parameters.")
 
+    buyer_id = params.get("buyerAccountId")
+    if "buyerAccountId" in params:
+        if operation == "authorizedStores" or not isinstance(buyer_id, str) or re.fullmatch(
+            r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", buyer_id
+        ) is None:
+            raise ValueError("buyerAccountId must be one UUID from authorizedStores.")
+    if operation == "authorizeUrl":
+        if "createNew" in params and type(params["createNew"]) is not bool:
+            raise ValueError("createNew must be a JSON boolean.")
+        if params.get("createNew") is True and "buyerAccountId" in params:
+            raise ValueError("createNew and buyerAccountId cannot be combined.")
+
     def text(obj, key):
         value = obj.get(key)
         if not isinstance(value, str) or not value.strip():
@@ -209,6 +223,14 @@ def validate_params(operation, params):
 
     if operation == "authorizeUrl":
         text(params, "accountName")
+    if operation == "orderDetail":
+        value = text(params, "aliOrderId")
+        if re.fullmatch(r"[1-9][0-9]{0,18}", value) is None or int(value) > 9223372036854775807:
+            raise ValueError("aliOrderId must be a positive 64-bit decimal ID string.")
+    if operation == "orderList":
+        for field, maximum in (("page", 2147483647), ("pageSize", 20)):
+            if field in params and (type(params[field]) is not int or not 1 <= params[field] <= maximum):
+                raise ValueError(f"{field} must be an integer from 1 to {maximum}.")
     if operation == "sku":
         identifier(params, "offerId")
     if operation in {"orderStatus", "logistics", "logisticsTrace", "confirmReceive", "cancelOrder"}:
@@ -347,14 +369,21 @@ def _extract_stores(payload):
     return []
 
 
-def _has_active_store(payload):
+def _has_active_store(payload, buyer_account_id=None):
     if business_failed(payload):
         return False
-    for store in _extract_stores(payload):
+    stores = _extract_stores(payload)
+    for store in stores:
         if not isinstance(store, dict):
             continue
         status = str(store.get("status", "")).upper()
-        if status == "ACTIVE" and store.get("expired") is False:
+        selected = (
+            store.get("buyerAccountId") == buyer_account_id
+            if buyer_account_id is not None
+            else store.get("isDefault") is True
+            or (len(stores) == 1 and "isDefault" not in store)
+        )
+        if selected and status == "ACTIVE" and store.get("expired") is False:
             return True
     return False
 
@@ -367,6 +396,8 @@ def _summarize_authorized_stores(payload):
         summary.append(
             {
                 "accountName": store.get("accountName"),
+                "buyerAccountId": store.get("buyerAccountId"),
+                "isDefault": store.get("isDefault"),
                 "status": store.get("status"),
                 "expired": store.get("expired"),
             }
@@ -390,13 +421,13 @@ def _authorization_failure(operation, auth_result):
     }
 
 
-def _require_1688_authorization(operation):
+def _require_1688_authorization(operation, buyer_account_id=None):
     if operation in AUTH_PRECHECK_EXEMPT_OPERATIONS:
         return None
     auth_result = _call_gateway_raw("authorizedStores", {})
     if business_failed(auth_result):
         return auth_result
-    if _has_active_store(auth_result):
+    if _has_active_store(auth_result, buyer_account_id):
         return None
     return _authorization_failure(operation, auth_result)
 
@@ -405,7 +436,7 @@ def call_gateway(operation, params):
     params = normalize_params(operation, params)
     validate_params(operation, params)
     require_confirmation(operation, params)
-    auth_error = _require_1688_authorization(operation)
+    auth_error = _require_1688_authorization(operation, params.get("buyerAccountId"))
     if auth_error:
         return auth_error
     return _call_gateway_raw(operation, params)
