@@ -1,6 +1,6 @@
 ## Nexscope billing
 
-The migrated Skill does not inherit the source platform's point value. This operation consumes Nexscope credits. Preserve X-Cost-Token and X-Cost-Credit from the HTTP response headers as server-reported billing metadata, and preserve X-Kong-Trace-Id for diagnostics.
+Category discovery is free. Industry, product snapshot, sales trend, image, and review operations consume Nexscope credits according to the server receipt. Preserve X-Cost-Token and X-Cost-Credit from the HTTP response headers as server-reported billing metadata, and preserve X-Kong-Trace-Id for diagnostics.
 
 # Nexscope proxy contract
 
@@ -38,7 +38,7 @@ The script forwards the `SESSION_ID`, `MODE_ID`, and `APP_NAME` environment vari
 
 Supported markets: `MLM` Mexico, `MLB` Brazil, `MLA` Argentina, `MLC` Chile, and `MCO` Colombia. When `market_code` is omitted, the upstream service uses `MLM`.
 
-Original upstream rules: `search_categories` and `get_my_quota_status` are free; the other 5 tools are listed as costing 12 points in the original version. Do not convert this value to or describe it as Nexscope credits; migrated calls consume credits and preserve server-reported billing metadata from response headers. Upstream plan status is still determined by fields such as `credit_policy` / `points_mode` from `get_my_quota_status`.
+The public research contract includes six operations. Category discovery is free. Use the Nexscope server receipt for the other five operations. The legacy account quota lookup, when available, reports quota status separately from the public research operations.
 
 ## Tool Parameters
 
@@ -230,3 +230,7 @@ This endpoint is separate from the tool gateway:
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Public operations
+
+Category discovery with `search_categories` is free. Successful industry overview, product snapshots, sales trends, image search, and review search are usage-billed. Use the Nexscope charge reported by the server. The public contract includes these six operations.

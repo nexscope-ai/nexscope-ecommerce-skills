@@ -120,3 +120,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/amazon/reviews/list \
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Review retrieval and usage
+
+Each star rating contributes one planned retrieval page per ten requested reviews, rounded up and capped at ten pages per rating. A zero count skips that rating. Use the Nexscope charge reported by the server. Returned review counts can be lower than requested and do not determine the charge.
