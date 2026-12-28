@@ -1,10 +1,10 @@
-# Youying-Shopee Product Selection API Reference
+# Nexscope Shopee Product Selection API Reference
 
 ## API Specification
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/youying/shopee/getProductInfos`
+- **Endpoint**: `${NEXSCOPE_PROXY_BASE}${API_PATH}`. The `API_PATH` constant in `scripts/shopee_product_search.py` already includes the `/api/v1/tools/research/` prefix.
 - **HTTP Method**: POST, Content-Type: application/json
-- **Authentication**: Header `Authorization: <api_key>`, api_key read from environment variable `NEXSCOPE_API_KEY` or `NEXSCOPE_API_KEY` (if not configured, follow the **## Resolving Authentication and Credits Issues** section in SKILL.md)
+- **Authentication**: Send `Authorization: Bearer ${NEXSCOPE_API_KEY}`. Set `NEXSCOPE_API_KEY` and `NEXSCOPE_PROXY_BASE` before running the example.
 
 ## Request Parameters
 
@@ -208,13 +208,16 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 
 | Condition | Action |
 |---|---|
-| Authentication failed | HTTP 401 or authorized error: follow the **## Resolving Authentication and Credits Issues** section in SKILL.md. |
-| - | HTTP 402: follow the **## Resolving Authentication and Credits Issues** section in SKILL.md. |
+| HTTP 401 | Nexscope authentication failed. Check the API key before retrying. |
+| HTTP 402 | Insufficient credits. Check the Nexscope credit balance before retrying. |
 
 ## curl Example
 
+Run this example from the Skill directory. It reads the request path from the bundled client.
+
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/youying/shopee/getProductInfos \
+API_PATH="$(python -c 'from scripts.shopee_product_search import API_PATH; print(API_PATH)')" && \
+  curl -X POST "${NEXSCOPE_PROXY_BASE%/}${API_PATH}" \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{"station": "malaysia", "keyword": "Storage Box", "keywordType": 2, "soldMin": 100, "orderBy": "sold", "orderByType": "DESC", "pageSize": 50}'

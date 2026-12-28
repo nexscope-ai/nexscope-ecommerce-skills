@@ -1,15 +1,15 @@
 ---
 name: ecommerce.shopee-product-search
-description: YouYing Shopee product selection tool supporting product query and filtering across all Shopee marketplaces, covering Malaysia, Taiwan (China), Indonesia, Thailand, Philippines, Singapore, Vietnam, Brazil, Mexico, Chile, and Colombia. Triggered when users mention Shopee product selection, Shopee product search, Shopee bestsellers, Shopee market analysis, Shopee category selection, Shopee keyword selection, Shopee sales filtering, Shopee price filtering, Southeast Asia e-commerce product selection, Shopee product search, Shopee product selection, Shopee bestsellers, or Shopee market analysis. Even if the user does not explicitly mention "YouYing" or "Shopee," this skill should be triggered whenever their need involves searching for products or filtering Shopee product data on the Shopee platform.
+description: Search and filter Shopee products across 11 marketplaces with Nexscope. Use this skill to find bestsellers, compare prices and sales, filter listings by keyword, category or store, and research Shopee markets in Malaysia, Taiwan (China), Indonesia, Thailand, the Philippines, Singapore, Vietnam, Brazil, Mexico, Chile and Colombia.
 ---
 
-# YouYing - Shopee Product Selection
+# Shopee Product Search
 
 This skill guides you on how to query and filter Shopee product data across 11 marketplaces, helping cross-border sellers discover trending products and market opportunities on Shopee.
 
 ## Core Concepts
 
-The YouYing Shopee Product Selection tool provides structured query capabilities for products across all Shopee marketplaces. Sellers can flexibly combine multi-dimensional filtering criteria such as keywords, price ranges, sales volume, listing date, and store attributes to discover trending products and market opportunities.
+Use Nexscope to filter Shopee listings by keyword, price, sales volume, listing date and store attributes. Combine filters to compare products and spot market opportunities.
 
 **Core Data Dimensions**:
 - **Sales Data**: Sold units in the last 30 days (sold), estimated sold units in the last 30 days (estimateSold), total historical sold units (historicalSold), sales revenue in the last 30 days (payment)
@@ -71,12 +71,12 @@ The YouYing Shopee Product Selection tool provides structured query capabilities
 
 ## Invocation
 
-- **API Endpoint**: `POST /youying/shopee/getProductInfos` (full parameters/response/error codes in `references/api.md`)
+- **API endpoint**: The script sends a POST request to the Nexscope proxy using its `API_PATH` constant. See `references/api.md` for parameters, responses and errors.
 - **Python Script**: `python scripts/shopee_product_search.py '<JSON params>' [--inline]`
 - **Cost Constraints**: This tool consumes credits. The same parameter combination defaults to a single call per session. The script includes a 24-hour local cache. Do not automatically retry with different keywords, pagination, or modified parameters on failure or empty results; inform the user that additional costs will be incurred before continuing to search.
 
 **Output Strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-youying-shopee-get-product-infos-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **writing to /tmp is forbidden** -- error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/ecommerce.shopee-product-search-shopee_product_search-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **writing to /tmp is forbidden** -- error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: print only a summary to stdout after writing to disk (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -85,7 +85,7 @@ The YouYing Shopee Product Selection tool provides structured query capabilities
 
 ## Authentication
 
-Set `NEXSCOPE_API_KEY`. Visit https://www.nexscope.ai/help/skills-external-access?co-from=skillNS to manage credits.
+Set `NEXSCOPE_API_KEY` and `NEXSCOPE_PROXY_BASE` in your environment. Visit https://www.nexscope.ai/help/skills-external-access?co-from=skillNS to manage credits.
 
 ## How to Build Queries
 
@@ -197,7 +197,7 @@ orderByType: DESC
 - **Result cap**: `pageSize` maximum is 1000 records per request
 - **Required field**: `station` is always required -- if missing, ask the user which marketplace to query
 - **Price currency**: Prices are in local currency of the selected marketplace, not USD
-- **Data freshness**: Data depends on YouYing's crawling schedule, see `lastModiTime` for last update time
+- **Data freshness**: Check `lastModiTime` for the most recent update. The update frequency depends on the collection schedule.
 
 ## User Expression & Scenario Quick Reference
 
