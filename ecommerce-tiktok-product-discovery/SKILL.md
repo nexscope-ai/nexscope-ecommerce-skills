@@ -1,15 +1,15 @@
 ﻿---
 name: ecommerce.tiktok-product-discovery
-description: Search and filter TikTok global e-commerce products based on FastMoss data, supporting keyword search, multi-dimensional filtering (category, shop type, commission rate, sales, creator count, etc.) and sorting. Trigger when users mention TikTok product selection, TikTok product search, TikTok product data, TikTok creator sales, TikTok commission rate, TikTok bestseller tracking, TikTok GMV analysis, TikTok product search, TikTok product research, TikTok creator sales, TikTok commission rate, TikTok GMV analysis, FastMoss. Even if the user does not explicitly mention "FastMoss", trigger this skill whenever their need involves searching product data or analyzing product performance on TikTok.
+description: Search and filter TikTok global e-commerce products based on Nexscope data, supporting keyword search, multi-dimensional filtering (category, shop type, commission rate, sales, creator count, etc.) and sorting. Trigger when users mention TikTok product selection, TikTok product search, TikTok product data, TikTok creator sales, TikTok commission rate, TikTok bestseller tracking, TikTok GMV analysis, TikTok product search, TikTok product research, TikTok creator sales, TikTok commission rate, TikTok GMV analysis, Nexscope. Even if the user does not explicitly mention "Nexscope", trigger this skill whenever their need involves searching product data or analyzing product performance on TikTok.
 ---
 
-# FastMoss - TikTok Product Search
+# Nexscope - TikTok Product Search
 
-This skill guides you on how to search and filter TikTok Shop product data using FastMoss, helping sellers and marketers discover product opportunities, evaluate sales performance, and identify influencer-driven products across 15 TikTok markets worldwide.
+This skill guides you on how to search and filter TikTok Shop product data using Nexscope, helping sellers and marketers discover product opportunities, evaluate sales performance, and identify influencer-driven products across 15 TikTok markets worldwide.
 
 ## Core Concepts
 
-FastMoss is a well-known TikTok e-commerce data platform that tracks product performance across multiple TikTok marketplaces. This tool provides keyword-based product search with rich filtering capabilities, returning detailed product data including multi-period sales (7-day/28-day/90-day/total), GMV (revenue), pricing, ratings, review counts, commission rates, influencer promotion statistics, and shop information.
+Nexscope is a well-known TikTok e-commerce data platform that tracks product performance across multiple TikTok marketplaces. This tool provides keyword-based product search with rich filtering capabilities, returning detailed product data including multi-period sales (7-day/28-day/90-day/total), GMV (revenue), pricing, ratings, review counts, commission rates, influencer promotion statistics, and shop information.
 
 **Sales metrics**: Products include multi-period sales data -- 7-day, 28-day, 90-day, and total sales. The same granularity applies to GMV (Gross Merchandise Value) amounts.
 
@@ -60,12 +60,12 @@ US (United States), GB (United Kingdom), MX (Mexico), ES (Spain), DE (Germany), 
 
 ## How to Call
 
-- **API Endpoint**: `POST /fastmoss/productSearch` (see `references/api.md` for full parameters/response/error codes)
+- **API Endpoint**: `POST tiktok_product_discovery.py (API_PATH)` (see `references/api.md` for full parameters/response/error codes)
 - **Python Script**: `python scripts/tiktok_product_discovery.py '<JSON parameters>' [--inline]`
 - **Cost constraint**: This tool consumes credits; the same parameter combination in the same session is called only once by default, with 24h local caching in the script. On failure/empty results, do not automatically retry with different keywords, pagination, or filter changes; inform the user before making additional queries.
 
 **Output strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-fastmoss-product-search-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-Nexscope-product-search-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -99,7 +99,7 @@ Key fields returned for each product:
 | isSShopText, freeShippingText | Fully-managed shop flag, free shipping flag |
 | salesTrendFlagText | Sales trend label |
 | categoryName | Product category |
-| tiktokUrl, fastmossUrl, imageUrl | Links and image |
+| tiktokUrl, product detail URL, imageUrl | Links and image |
 
 ## Usage Examples
 
@@ -181,7 +181,7 @@ Key fields returned for each product:
 | "TikTok fully-managed shop products" | Filter with isSshop=true |
 | "TikTok product research for Southeast Asia" | Search specific SE Asian regions |
 | "New hot-selling products on TikTok" | Use isTopSelling + isNewListed flags |
-| "FastMoss product data" | Direct platform reference |
+| "Nexscope product data" | Direct platform reference |
 
 ## Not Applicable Scenarios
 

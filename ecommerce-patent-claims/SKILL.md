@@ -9,7 +9,7 @@ This skill guides you on how to retrieve and present patent claims data from the
 
 ## Calling the Tool
 
-- **API Endpoint**: `/zhihuiya/claimData` (full parameters/responses/error codes in `references/api.md`)
+- **API Endpoint**: `patent_claims.py (API_PATH)` (full parameters/responses/error codes in `references/api.md`)
 - **Python Script**: `python scripts/patent_claims.py '<JSON params>' [--inline]`
 - **Cost constraint**: This tool consumes credits. Within the same session and same parameter combination, it defaults to a single call with a 24-hour local cache. Do not automatically retry with different keywords, pagination, or parameters on failure/empty results. Inform the user of additional credit consumption before continuing retrieval.
 

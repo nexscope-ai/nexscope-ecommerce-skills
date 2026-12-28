@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/zhihuiya/claimData.
+Nexscope proxy client for the configured research API
 
 Usage:
   python patent_claims.py '<JSON parameters>'

@@ -2,9 +2,9 @@
 
 ## API Specification
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/zhihuiya/bibliography`
+- **Endpoint**: `patent_detailed_bibliography.py (API_PATH)`
 - **HTTP Method**: POST, Content-Type: application/json
-- **Authentication**: Header `Authorization: <api_key>`, api_key read from environment variable `NEXSCOPE_API_KEY` or `NEXSCOPE_API_KEY` (if not configured, follow the **## Resolving Authentication and Credits Issues** section in SKILL.md)
+- **Authentication**: Header `Authorization: Bearer <api_key>`, api_key read from environment variable `NEXSCOPE_API_KEY` (if not configured, follow the **## Resolving Authentication and Credits Issues** section in SKILL.md)
 
 ## Request Parameters
 
@@ -92,7 +92,7 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 **Query by publication/grant number (single patent):**
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/zhihuiya/bibliography \
+API_PATH="$(python -c 'from scripts.patent_detailed_bibliography import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{"patentNumber": "US10123456B2"}'
@@ -101,7 +101,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/zhihuiya/bibliography 
 **Query by patent ID:**
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/zhihuiya/bibliography \
+API_PATH="$(python -c 'from scripts.patent_detailed_bibliography import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{"patentId": "some-patent-id-here"}'
@@ -114,3 +114,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/zhihuiya/bibliography 
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Gateway configuration
+
+The bundled client selects its route under `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin and `NEXSCOPE_API_KEY` to your key. Run the examples from the Skill directory.

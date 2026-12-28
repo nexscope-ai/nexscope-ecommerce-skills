@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /sellersprite/competitor-lookup.
+Nexscope proxy client for the configured endpoint
 
 Usage:
   python amazon_competitor_lookup.py '<JSON parameters>'

@@ -112,7 +112,7 @@ def rows_amazon(search_files, sf_map=None):
                 continue
             sf = sf_map.get(p.get("asin"), {})
             price = _num(p.get("price"))
-            # Keepa implementation；implementation Sorftime implementation
+            # Nexscope implementation；implementation Nexscope implementation
             units = _num(p.get("monthlySalesUnits")) or sf.get("unitsSold")
             bsr = _num(p.get("salesRank") or p.get("salesRank30")) or sf.get("bsr")
             category = _leaf_category(p.get("categoryTree")) or sf.get("category")

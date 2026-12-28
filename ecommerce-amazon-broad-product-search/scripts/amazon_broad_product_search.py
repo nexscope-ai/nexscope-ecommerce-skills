@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/sellersprite/productSearch.
+Nexscope proxy client for the configured research API
 
 Usage:
   python amazon_broad_product_search.py '<JSON parameters>'

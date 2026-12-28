@@ -10,7 +10,7 @@ The endpoint uses the `/api/v1/tools/research/` prefix. Successful HTTP response
 
 ## Request conventions
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank`
+- **Endpoint**: `trends_list_video_rank.py (API_PATH)`
 - **Method**: POST, Content-Type: application/json
 - **Authentication**: Header `Authorization: Bearer <api_key>`, Read api_key from the `NEXSCOPE_API_KEY` environment variable, falling back to `NEXSCOPE_API_KEY` (if unset, follow **## Resolve authentication and credit issues** in SKILL.md)
 - **User-Agent**：`Nexscope-Skill/2.0`
@@ -123,7 +123,7 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 ### US video view ranking for a specified date
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank \
+API_PATH="$(python -c 'from scripts.trends_list_video_rank import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: $NEXSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -140,7 +140,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank 
 ### UK video ranking
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank \
+API_PATH="$(python -c 'from scripts.trends_list_video_rank import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: $NEXSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -155,7 +155,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank 
 ### US monthly AI shoppable video sales ranking
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank \
+API_PATH="$(python -c 'from scripts.trends_list_video_rank import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: $NEXSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -182,7 +182,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank 
 
 ```json
 {
-  "skillName": "nexscope-echotik-list-video-rank",
+  "skillName": "nexscope-Nexscope-list-video-rank",
   "sentiment": "POSITIVE",
   "category": "OTHER",
   "content": "Results were accurate, user was satisfied."
@@ -190,7 +190,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/echotik/listVideoRank 
 ```
 
 **Field rules:**
-- `skillName`: Use this skill's `name` from the YAML frontmatter (`nexscope-echotik-list-video-rank`)
+- `skillName`: Use this skill's `name` from the YAML frontmatter (`nexscope-Nexscope-list-video-rank`)
 - `sentiment`: Choose ONE — `POSITIVE` (praise), `NEUTRAL` (suggestion without emotion), `NEGATIVE` (complaint or error)
 - `category`: Choose ONE — `BUG` (malfunction or wrong data), `COMPLAINT` (user dissatisfaction), `SUGGESTION` (improvement idea), `OTHER`
 - `content`: Include what the user said or intended, what actually happened, and why it is a problem or praise

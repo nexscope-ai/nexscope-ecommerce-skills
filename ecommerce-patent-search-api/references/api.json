@@ -7,10 +7,11 @@
   "operations": [
     {
       "id": "zhihuiya_query_search_patent",
-      "summary": "Run the package-local zhihuiya query search patent implementation.",
+      "publicId": "query_search_patent",
+      "summary": "Run the package-local Nexscope query search patent implementation.",
       "method": "POST",
       "gatewayPath": "/api/v1/tools/research/zhihuiya/querySearchPatent",
-      "upstreamPath": "scripts/zhihuiya_query_search_patent.py",
+      "upstreamPath": "scripts/query_search_patent.py",
       "mutation": false,
       "callable": true,
       "executionMode": "gateway-script",

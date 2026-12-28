@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/zhihuiya/abstractImage.
+Nexscope proxy client for the configured research API
 
 Usage:
   python patent_abstract_image_data.py '<JSON parameters>'

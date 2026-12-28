@@ -1,0 +1,19 @@
+{
+  "name": "ecommerce-tiktok-ads",
+  "version": "1.0.5",
+  "description": "Research public TikTok ads and creative assets through Nexscope.",
+  "triggers": [
+    "Nexscope TikTok Ad and Creative Intelligence"
+  ],
+  "files": [
+    "SKILL.md",
+    "manifest.json",
+    "references/api.md",
+    "references/testing.md",
+    "scripts/tiktok_ad_detail.py",
+    "scripts/tiktok_ad_related_products.py",
+    "scripts/tiktok_ad_search.py",
+    "scripts/tiktok_creative_detail.py",
+    "scripts/tiktok_creative_search.py"
+  ]
+}

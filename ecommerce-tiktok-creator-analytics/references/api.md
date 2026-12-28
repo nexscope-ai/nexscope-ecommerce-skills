@@ -1,17 +1,17 @@
-# Kalodata TikTok Creator Search & Detail API Reference
+# Nexscope TikTok Creator Search & Detail API Reference
 
 ## API Specification
 
-- **Request URL (Creator Rank)**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/creator/rank`
-- **Request URL (Creator Detail)**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/creator/detail`
+- **Request URL (Creator Rank)**: `creator_rank.py (API_PATH)`
+- **Request URL (Creator Detail)**: `creator_detail.py (API_PATH)`
 - **HTTP Method**: POST, Content-Type: application/json
-- **Authentication**: Header `Authorization: <api_key>`, api_key is read preferentially from environment variable `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY` (if not configured, follow the **Resolving Authentication and Credit Issues** section in SKILL.md)
+- **Authentication**: Header `Authorization: Bearer <api_key>`, api_key is read preferentially from environment variable `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY` (if not configured, follow the **Resolving Authentication and Credit Issues** section in SKILL.md)
 - **User-Agent**: `Nexscope-Skill/2.0`
 - **Timeout**: 120s
 
 ## Request Parameters
 
-### Creator Rank: `POST /kalodata/creator/rank`
+### Creator Rank: `POST creator_rank.py (API_PATH)`
 
 POST Body (JSON), all parameters are optional:
 
@@ -33,7 +33,7 @@ POST Body (JSON), all parameters are optional:
 
 > Default sort is by `revenue` (GMV) descending. Available sort fields are subject to what the gateway actually accepts; if an unsupported sort field is passed, fall back to default sort and do not attempt other bypass logic.
 
-### Creator Detail: `POST /kalodata/creator/detail`
+### Creator Detail: `POST creator_detail.py (API_PATH)`
 
 POST Body (JSON):
 
@@ -196,14 +196,14 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 |---|---|
 | Authentication failed | HTTP 401 or authorized error; follow the **Resolving Authentication and Credit Issues** section in SKILL.md |
 | Insufficient credits | Follow the **Resolving Authentication and Credit Issues** section in SKILL.md |
-| Upstream call failed / invalid parameters | If `msg` contains Kalodata HTTP 554, retry 1-2 times with the same parameters; if due to missing or invalid `creatorId`, verify that the ID comes from the rank results |
+| Upstream call failed / invalid parameters | If `msg` contains Nexscope HTTP 554, retry 1-2 times with the same parameters; if due to missing or invalid `creatorId`, verify that the ID comes from the rank results |
 
 ## curl Example
 
 ### Creator Rank
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/creator/detail \
+API_PATH="$(python -c 'from scripts.creator_detail import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -219,7 +219,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/creator/detai
 ### Creator Detail
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/creator/detail \
+API_PATH="$(python -c 'from scripts.creator_detail import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -236,3 +236,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/creator/detai
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Gateway configuration
+
+The bundled client selects its route under `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin and `NEXSCOPE_API_KEY` to your key. Run the examples from the Skill directory.

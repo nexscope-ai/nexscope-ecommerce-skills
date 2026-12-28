@@ -117,6 +117,12 @@ def summarize(result):
 
 
 def call_api(params):
+    # Accept the public option without changing existing proxy requests.
+    if "aggregateHistory" in params:
+        if "aggregateByKeepaData" in params:
+            raise ValueError("Supply only one spelling of the enrichment option")
+        params = params.copy()
+        params["aggregateByKeepaData"] = params.pop("aggregateHistory")
     base = os.environ.get("NEXSCOPE_PROXY_BASE", "").strip()
     key = os.environ.get("NEXSCOPE_API_KEY", "").strip()
     if not base or not key:

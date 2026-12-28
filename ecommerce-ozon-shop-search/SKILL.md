@@ -33,7 +33,7 @@ Only `id` and `page` are required.
 
 ## Calling the Tool
 
-- **API Endpoint**: `/seerfar/ozon/shopSearch` (full parameters/responses/error codes in `references/api.md`)
+- **API Endpoint**: `ozon_shop_search.py (API_PATH)` (full parameters/responses/error codes in `references/api.md`)
 - **Python Script**: `python scripts/ozon_shop_search.py '<JSON params>' [--inline]`
 - **Cost constraint**: This tool consumes credits. Within the same session and same parameter combination, it defaults to a single call with a 24-hour local cache. Do not automatically retry with different keywords, pagination, or parameters on failure/empty results. Inform the user of additional credit consumption before continuing retrieval.
 

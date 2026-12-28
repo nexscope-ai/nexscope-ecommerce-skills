@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.amazon-market-statistics",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Analyze Amazon market statistics.",
   "files": [
     "SKILL.md",

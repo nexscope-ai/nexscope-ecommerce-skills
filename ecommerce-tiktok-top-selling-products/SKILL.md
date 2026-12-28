@@ -1,11 +1,11 @@
 ﻿---
 name: ecommerce.tiktok-top-selling-products
-description: Query TikTok global e-commerce market top-selling product rankings via FastMoss data, supporting daily/weekly/monthly dimensions and category-level analysis. Trigger when users mention TikTok bestseller chart, TikTok hot product ranking, TikTok sales ranking, TikTok GMV ranking, TikTok category bestsellers, TikTok weekly product report, TikTok top-selling rankings, TikTok bestseller charts, TikTok GMV ranking, TikTok category hot sellers, TikTok weekly product report, FastMoss. Even if the user does not explicitly mention "FastMoss", trigger this skill whenever their need involves viewing TikTok platform bestseller rankings or sales rankings by time dimension.
+description: Query TikTok global e-commerce market top-selling product rankings via Nexscope data, supporting daily/weekly/monthly dimensions and category-level analysis. Trigger when users mention TikTok bestseller chart, TikTok hot product ranking, TikTok sales ranking, TikTok GMV ranking, TikTok category bestsellers, TikTok weekly product report, TikTok top-selling rankings, TikTok bestseller charts, TikTok GMV ranking, TikTok category hot sellers, TikTok weekly product report, Nexscope. Even if the user does not explicitly mention "Nexscope", trigger this skill whenever their need involves viewing TikTok platform bestseller rankings or sales rankings by time dimension.
 ---
 
-# FastMoss - TikTok Top Selling Rankings
+# Nexscope - TikTok Top Selling Rankings
 
-This skill guides you on how to query and analyze the TikTok top selling product rankings via the FastMoss data source, helping cross-border e-commerce sellers identify hot-selling products across TikTok's global markets by day, week, or month.
+This skill guides you on how to query and analyze the TikTok top selling product rankings via the Nexscope data source, helping cross-border e-commerce sellers identify hot-selling products across TikTok's global markets by day, week, or month.
 
 ## Core Concepts
 
@@ -55,12 +55,12 @@ Default market is **US**. Use US when the user does not specify a market.
 
 ## How to Call
 
-- **API Endpoint**: `POST /fastmoss/productRankTopSelling` (see `references/api.md` for full parameters/response/error codes)
+- **API Endpoint**: `POST tiktok_top_selling_products.py (API_PATH)` (see `references/api.md` for full parameters/response/error codes)
 - **Python Script**: `python scripts/tiktok_top_selling_products.py '<JSON parameters>' [--inline]`
 - **Cost constraint**: This tool consumes credits; the same parameter combination in the same session is called only once by default, with 24h local caching in the script. On failure/empty results, do not automatically retry with different keywords, pagination, or filter changes; inform the user before making additional queries.
 
 **Output strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-fastmoss-product-rank-top-selling-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-Nexscope-product-rank-top-selling-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -152,7 +152,7 @@ region: "US", dateInfo: {"type": "day", "value": "2026-04-15"}, category: "Beaut
 | "TikTok GMV ranking", "highest revenue products on TikTok" | GMV-based ranking |
 | "TikTok category hot sellers", "top selling beauty products on TikTok" | Category-specific ranking |
 | "TikTok weekly product report", "monthly top sellers" | Time-dimension analysis |
-| "FastMoss top selling", "FastMoss ranking data" | Direct data source reference |
+| "Nexscope top selling", "Nexscope ranking data" | Direct data source reference |
 | "Which products are growing fastest on TikTok" | Growth rate sorted ranking |
 
 **Not applicable** -- Needs beyond TikTok top selling rankings:

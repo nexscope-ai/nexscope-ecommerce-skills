@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.tiktok-creator-search-api",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Search TikTok ecommerce creator rankings by market and date range.",
   "triggers": [
     "Search TikTok ecommerce creator rankings by market and date range."
@@ -12,6 +12,6 @@
     "references/credentials.md",
     "references/testing.md",
     "references/workflow.md",
-    "scripts/kalodata_creator_search.py"
+    "scripts/analytics_creator_search.py"
   ]
 }

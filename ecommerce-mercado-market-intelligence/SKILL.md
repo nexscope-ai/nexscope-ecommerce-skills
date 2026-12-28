@@ -10,7 +10,7 @@ Use this skill to query Mercado Libre public market intelligence. Read [referenc
 
 ## Request contract
 
-- Endpoint: `POST /api/v1/tools/research/damai/call`
+- Endpoint: `POST market_mercado_market_intelligence.py (API_PATH)`
 - Required: `toolName` and operation-specific `arguments`.
 - Optional: documented market, filters, dates, pagination, image, and sort fields for the selected tool.
 - For local image input, run `scripts/upload_image.py` and use only the confirmed `publicUrl` returned by the Skill Asset workflow.
@@ -26,7 +26,7 @@ Minimal example:
 
 1. Confirm the requested public entity, market, operation, filters, and expected cost.
 2. Validate parameters against the API reference. Send only documented business fields.
-3. Run `python scripts/damai_mercado_market_intelligence.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
+3. Run `python scripts/market_mercado_market_intelligence.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
 4. Preserve the full response file. Distinguish the Nexscope transport envelope from the inner business response and report `traceId` on errors.
 5. Summarize only returned facts. Preserve missing values as unknown and identify the requested market and operation.
 

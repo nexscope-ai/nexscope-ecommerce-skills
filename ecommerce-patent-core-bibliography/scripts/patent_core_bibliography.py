@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/zhihuiya/simpleBibliography.
+Nexscope proxy client for the configured research API
 
 Usage:
   python patent_core_bibliography.py '<JSON parameters>'

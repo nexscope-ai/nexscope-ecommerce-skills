@@ -2,7 +2,7 @@
 
 The bundled client uses the existing research compatibility route. The public business address, short address and MCP identity below require the corresponding backend catalog release; their presence in this package does not confirm deployment in your environment. The compatibility route was verified in the Nexscope test environment on 2026-10-14.
 
-- Public business API: `POST ${NEXSCOPE_PROXY_BASE}/api/skill-api/v1/skills/design-similarity-search/run`
+- Public business API: `POST ${NEXSCOPE_PROXY_BASE}/ai/designSimilaritySearch`
 - Short business address (same executor): `POST ${NEXSCOPE_PROXY_BASE}/ai/designSimilaritySearch`
 - Compatible research route used by the client: `POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/ecDw/designSimilarSearch`
 - MCP tool: `nexscope_design_similarity_search`; use the same JSON parameters.
@@ -163,7 +163,7 @@ Cache hits do not verify current key validity online and do not create a new cha
 
 ## Design Registration Details
 
-- Public API: `POST ${NEXSCOPE_PROXY_BASE}/api/skill-api/v1/skills/design-registration-details/run`
+- Public API: `POST ${NEXSCOPE_PROXY_BASE}/ai/designRegistrationDetails`
 - Short address: `POST ${NEXSCOPE_PROXY_BASE}/ai/designRegistrationDetails`
 - Client research route: `POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/ecDw/designProfile`
 - MCP: `nexscope_design_registration_details`

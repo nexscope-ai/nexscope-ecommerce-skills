@@ -56,12 +56,12 @@ Default marketplace is **us**. Use us when the user does not specify a marketpla
 
 ## API Invocation
 
-- **API Endpoint**: `POST /tool-jungle-scout/product-database/query` (full parameters/responses/error codes see `references/api.md`)
+- **API Endpoint**: `POST amazon_product_database.py (API_PATH)` (full parameters/responses/error codes see `references/api.md`)
 - **Python Script**: `python scripts/amazon_product_database.py '<JSON params>' [--inline]`
 - **Cost Constraint**: This tool consumes credits; the same parameter combination is called only once per session by default, with a 24h local cache in the script. Do not automatically retry with different keywords, pagination, or zip codes after failures/empty results; inform the user about additional cost before continuing.
 
 **Output Strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-junglescout-product-database-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do NOT write to /tmp** -- error out if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do NOT write to /tmp** -- error out if the current directory is not writable)
 - Response body <= 8 KB: after writing to disk, print the full JSON to stdout
 - Response body > 8 KB: after writing to disk, stdout outputs only a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (while still writing to disk)

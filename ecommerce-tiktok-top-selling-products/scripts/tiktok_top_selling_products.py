@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/fastmoss/productRankTopSelling.
+Nexscope proxy client for the configured research API
 
 Usage:
   python tiktok_top_selling_products.py '<JSON parameters>'

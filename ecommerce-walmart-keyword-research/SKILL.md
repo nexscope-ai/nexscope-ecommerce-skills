@@ -10,7 +10,7 @@ Use this skill to query Walmart US keyword research. Read [references/api.md](re
 
 ## Request contract
 
-- Endpoint: `POST /api/v1/tools/research/sorftime/walmart/keywordResearch`
+- Endpoint: `POST market_walmart_keyword_research.py (API_PATH)`
 - Required: `operation`: `marketQuery`, `searchByName`, `searchProducts`, `detail`, `productKeywords`, `relatedKeywords`, or read-only `favoriteList`; operation-specific identifier.
 - Optional: documented filters and pagination for the selected operation.
 - Send only documented fields; reject unknown fields before network access.
@@ -25,7 +25,7 @@ Minimal example:
 
 1. Confirm the requested public entity, market, operation, filters, and expected cost.
 2. Validate parameters against the API reference. Send only documented business fields.
-3. Run `python scripts/sorftime_walmart_keyword_research.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
+3. Run `python scripts/market_walmart_keyword_research.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
 4. Preserve the full response file. Distinguish the Nexscope transport envelope from the inner business response and report `traceId` on errors.
 5. Summarize only returned facts. Preserve missing values as unknown and identify the requested market and operation.
 

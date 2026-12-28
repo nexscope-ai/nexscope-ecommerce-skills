@@ -1,0 +1,25 @@
+{
+  "name": "ecommerce-tiktok-product",
+  "version": "1.0.6",
+  "description": "Research public TikTok Shop products and related market entities through Nexscope.",
+  "triggers": [
+    "Nexscope TikTok Product Intelligence"
+  ],
+  "files": [
+    "SKILL.md",
+    "manifest.json",
+    "references/api.md",
+    "references/testing.md",
+    "scripts/tiktok_product_detail.py",
+    "scripts/tiktok_product_image_search.py",
+    "scripts/tiktok_product_rank_most_promoted.py",
+    "scripts/tiktok_product_rank_new_arrivals.py",
+    "scripts/tiktok_product_rank_top_selling.py",
+    "scripts/tiktok_product_related_creators.py",
+    "scripts/tiktok_product_related_lives.py",
+    "scripts/tiktok_product_related_videos.py",
+    "scripts/tiktok_product_reviews.py",
+    "scripts/tiktok_product_search.py",
+    "scripts/upload_image.py"
+  ]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/keepa/productRequest.
+Nexscope proxy client for the configured research API
 
 Usage:
   python amazon_product_history.py '<JSON parameters>'

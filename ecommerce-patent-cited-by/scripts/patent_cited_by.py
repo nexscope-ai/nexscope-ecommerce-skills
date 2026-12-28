@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/zhihuiya/patentCited.
+Nexscope proxy client for the configured research API
 
 Usage:
   python patent_cited_by.py '<JSON parameters>'

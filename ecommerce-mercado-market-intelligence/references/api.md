@@ -6,11 +6,11 @@ Category discovery is free. Industry, product snapshot, sales trend, image, and 
 
 The endpoint uses the `/api/v1/tools/research/` prefix. Successful HTTP responses use a Nexscope envelope (`code`, `msg`, `data`, `traceId`, and cost metadata); the original business response is nested in `data`.
 
-# Damai Data Mercado Market Intelligence and Product Research API Reference
+# Nexscope Data Mercado Market Intelligence and Product Research API Reference
 
 ## API Specification
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/damai/call`
+- **Endpoint**: `market_mercado_market_intelligence.py (API_PATH)`
 - **HTTP Method**: POST, Content-Type: application/json
 - **Authentication**: Header `Authorization: Bearer <api_key>`; api_key is read first from the `NEXSCOPE_API_KEY` environment variable, with `NEXSCOPE_API_KEY` as the fallback
 - **User-Agent**：`Nexscope-Skill/2.0`
@@ -198,7 +198,7 @@ Empty results, `data_available=false`, or insufficient coverage notices are usua
 ## curl Examples
 
 ```bash
-curl -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/damai/call" \
+API_PATH="$(python -c 'from scripts.market_mercado_market_intelligence import API_PATH; print(API_PATH)')" && curl -X POST "${NEXSCOPE_PROXY_BASE%/}${API_PATH}" \
   -H "Authorization: $NEXSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -214,7 +214,7 @@ This endpoint is separate from the tool gateway:
 
 ```json
 {
-  "skillName": "nexscope-damai-mercado-market-intelligence",
+  "skillName": "nexscope-Nexscope-mercado-market-intelligence",
   "sentiment": "NEUTRAL",
   "category": "SUGGESTION",
   "content": "Product trend coverage should be explained more clearly."

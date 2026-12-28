@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.walmart-product-analysis",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Query Walmart US public product analysis through Nexscope.",
   "triggers": [
     "Walmart US public product analysis"
@@ -10,6 +10,6 @@
     "manifest.json",
     "references/api.md",
     "references/testing.md",
-    "scripts/sorftime_walmart_product_analysis.py"
+    "scripts/market_walmart_product_analysis.py"
   ]
 }

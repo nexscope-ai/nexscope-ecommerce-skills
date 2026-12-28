@@ -22,9 +22,11 @@ Search Nexscope patents with a required Analytics query expression and return pu
 
 ## Operation Catalog
 
+Use `publicId` where present, otherwise `id`. The original operation ID remains valid. Run the script listed in `upstreamPath`.
+
 | Operation | Mode | Mutation | Callable |
 |---|---|---:|---:|
-| `zhihuiya_query_search_patent` | gateway-script | no | yes |
+| `query_search_patent` | gateway-script | no | yes |
 
 The machine-readable source of truth is `references/api.json`. Field-level payload rules remain operation-specific; do not invent identifiers, filters, credentials, or marketplace facts.
 
@@ -32,7 +34,7 @@ The machine-readable source of truth is `references/api.json`. Field-level paylo
 
 ## API Invocation
 
-Every research-tool request must use the full path recorded in `references/api.json`, beginning with `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin only; never call a legacy short path such as `/amazon/**`, `/kalodata/**`, or `/aigc/**` directly.
+Every research-tool request must use the full path recorded in `references/api.json`, beginning with `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin only; never call a legacy short path such as `/amazon/**`, or `/aigc/**` directly.
 
 Run only the package-local script recorded in the selected operation's `upstreamPath`. Business/tool operations may use the Nexscope proxy; authorization/account operations use their configured Agent/Login service, and third-party connectors use their documented provider endpoint. Never invoke a script from another Skill.
 
@@ -43,7 +45,7 @@ For the research HTTP response, require a numeric outer `code` equal to `0` befo
 ## Usage Examples
 
 ```bash
-python scripts/zhihuiya_query_search_patent.py --help
+python scripts/query_search_patent.py --help
 # Then run the selected local script with its documented arguments.
 ```
 

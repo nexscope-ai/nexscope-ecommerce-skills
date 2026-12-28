@@ -37,7 +37,7 @@ Default marketplace is **amazon.com** (US). Use amazon.com when the user does no
 | sort | No | Sort order for results. Supported values: `default`, `price-asc-rank`, `price-desc-rank`, `rating-asc-rank`, `rating-desc-rank`, `ratings-asc-rank`, `ratings-desc-rank` |
 | deliveryZip | No | Delivery address zip code within the marketplace country. Uses the marketplace default if not specified |
 | countryOrAreaCode | No | Country/region code for cross-border delivery (e.g., `CN`, `JP`, `KR`). Cannot be used together with `deliveryZip`. Note: India marketplace does not support cross-border delivery |
-| aggregateByKeepaData | No | Whether to enrich results with Nexscope data (sales rank, monthly sales, FBA fees, dimensions, etc.) |
+| aggregateHistory | No | Whether to enrich results with Nexscope data (sales rank, monthly sales, FBA fees, dimensions, etc.) |
 
 ### Sort Options
 
@@ -85,7 +85,7 @@ https://example.com/my-product.jpg
 
 **4. Image search with Nexscope data enrichment**
 ```
-Search Amazon US for products matching this image and include Keepa sales data:
+Search Amazon US for products matching this image and include Nexscope sales data:
 https://example.com/competitor-product.jpg
 ```
 
@@ -106,7 +106,7 @@ https://example.com/competitor.jpg
 1. **Present data clearly**: Show search results in a well-structured table. Key columns to prioritize: product image, title, ASIN, price, rating, review count, and brand
 2. **Image display**: When the response includes `imageUrl` for products, display them inline so users can visually compare results
 3. **Price and currency**: Always show price alongside the currency code (e.g., $29.99 USD)
-4. **Nexscope data**: When `aggregateByKeepaData` is enabled and Nexscope fields are present, show supplementary data (monthly sales, sales rank, FBA fees) in an expanded section or additional columns
+4. **Nexscope data**: When `aggregateHistory` is enabled and Nexscope fields are present, show supplementary data (monthly sales, sales rank, FBA fees) in an expanded section or additional columns
 5. **Result count**: Always inform the user of the total number of results found
 6. **Error handling**: When a query fails, explain the issue and suggest checking that the image URL is valid and publicly accessible
 7. **Sort limitation**: If the user requests a sort order not in the supported list, clearly explain which sort options are available rather than attempting unsupported workarounds

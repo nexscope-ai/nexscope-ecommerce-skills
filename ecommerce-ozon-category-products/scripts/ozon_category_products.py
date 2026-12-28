@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/mpstats/ozon/categoryProducts.
+Nexscope proxy client for the configured research API
 
 Usage:
   python ozon_category_products.py '<JSON parameters>'

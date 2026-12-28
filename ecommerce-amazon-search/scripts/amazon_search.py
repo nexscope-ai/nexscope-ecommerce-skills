@@ -119,6 +119,12 @@ def summarize(result):
 
 # ── call_api ──
 def call_api(params):
+    # Accept the public option without changing existing proxy requests.
+    if "includeEnrichment" in params:
+        if "includeSellerSpriteData" in params:
+            raise ValueError("Supply only one spelling of the enrichment option")
+        params = params.copy()
+        params["includeSellerSpriteData"] = params.pop("includeEnrichment")
     base = os.environ.get("NEXSCOPE_PROXY_BASE", "").strip()
     key = os.environ.get("NEXSCOPE_API_KEY", "").strip()
     if not base or not key:

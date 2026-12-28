@@ -2,9 +2,9 @@
 
 ## API Specification
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/mpstats/ozon/brandProducts`
+- **Endpoint**: `ozon_brand_products.py (API_PATH)`
 - **HTTP Method**: POST, Content-Type: application/json
-- **Authentication**: Header `Authorization: <api_key>`, api_key is read from the environment variable `NEXSCOPE_API_KEY` (if not configured, follow the **## Resolving Authentication and Credit Issues** section in SKILL.md)
+- **Authentication**: Header `Authorization: Bearer <api_key>`, api_key is read from the environment variable `NEXSCOPE_API_KEY` (if not configured, follow the **## Resolving Authentication and Credit Issues** section in SKILL.md)
 
 ## Request Parameters
 
@@ -62,7 +62,7 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 
 ### products[*] Product Object Fields (39 fields)
 
-Per official outputSchema definition (`_mpstats_ozon_brandProducts`, sync date 2026-05-06). This schema is **fully shared** with `productSearch` / `categoryProducts` / `sellerProducts`; the 4 endpoints differ only in query dimension, with an identical set of product card fields returned.
+Per official outputSchema definition (`_Nexscope_ozon_brandProducts`, sync date 2026-05-06). This schema is **fully shared** with `productSearch` / `categoryProducts` / `sellerProducts`; the 4 endpoints differ only in query dimension, with an identical set of product card fields returned.
 
 **Identity & Basic Information**
 
@@ -144,7 +144,7 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 ## curl Example
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/mpstats/ozon/brandProducts \
+API_PATH="$(python -c 'from scripts.ozon_brand_products import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
@@ -165,3 +165,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/mpstats/ozon/brandProd
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Gateway configuration
+
+The bundled client selects its route under `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin and `NEXSCOPE_API_KEY` to your key. Run the examples from the Skill directory.

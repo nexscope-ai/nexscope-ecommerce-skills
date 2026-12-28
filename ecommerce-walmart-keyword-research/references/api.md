@@ -10,7 +10,7 @@ The endpoint uses the `/api/v1/tools/research/` prefix. Successful HTTP response
 
 ## Request conventions
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorftime/walmart/keywordResearch`
+- **Endpoint**: `market_walmart_keyword_research.py (API_PATH)`
 - **Method**: POST, `Content-Type: application/json`
 - **Authentication**: Header `Authorization: Bearer <api_key>`; Read api_key from `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY`
 - **User-Agent**：`Nexscope-Skill/2.0`
@@ -92,7 +92,7 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 
 The business `code` / `msg` fields, if present, remain inside platform `data`; only the outer numeric `code` controls platform success.
 
-The successful business response body has the same structure for every operation: `data`, `operation`, `requestConsumed`, `costTime`, `costToken`, and `sourceType`. `operation` echoes the operation actually executed. `data` is a fixed object container; `data.value` can be an object, array, number, string, or `null`, preserved exactly as returned by Nexscope. `requestConsumed` is the upstream consumption for this request; when missing or 0, it is filled with the documented consumption for the operation. When Nexscope explicitly returns `Code=11` (no data), consumption is not filled in: `requestConsumed=0` and `costToken=0` are preserved. `sourceType` is `sorftime`.
+The successful business response body has the same structure for every operation: `data`, `operation`, `requestConsumed`, `costTime`, `costToken`, and `sourceType`. `operation` echoes the operation actually executed. `data` is a fixed object container; `data.value` can be an object, array, number, string, or `null`, preserved exactly as returned by Nexscope. `requestConsumed` is the upstream consumption for this request; when missing or 0, it is filled with the documented consumption for the operation. When Nexscope explicitly returns `Code=11` (no data), consumption is not filled in: `requestConsumed=0` and `costToken=0` are preserved. `sourceType` is `Nexscope`.
 
 | operation | Meaning of `data.value` |
 |---|---|
@@ -128,7 +128,7 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 
 ```bash
 API_KEY="${NEXSCOPE_API_KEY:-$NEXSCOPE_API_KEY}"
-curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorftime/walmart/keywordResearch" \
+API_PATH="$(python -c 'from scripts.market_walmart_keyword_research import API_PATH; print(API_PATH)')" && curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE%/}${API_PATH}" \
   -H "Authorization: $API_KEY" -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
   -H "SESSION_ID: $SESSION_ID" -H "MODE_ID: $MODE_ID" -H "APP_NAME: $APP_NAME" \
@@ -136,7 +136,7 @@ curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorfti
 ```
 
 ```bash
-curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorftime/walmart/keywordResearch" \
+API_PATH="$(python -c 'from scripts.market_walmart_keyword_research import API_PATH; print(API_PATH)')" && curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE%/}${API_PATH}" \
   -H "Authorization: $API_KEY" -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
   -H "SESSION_ID: $SESSION_ID" -H "MODE_ID: $MODE_ID" -H "APP_NAME: $APP_NAME" \
@@ -148,7 +148,7 @@ curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorfti
 Tool feedback uses a separate endpoint `POST https://skill-api.nexscope.com/api/v1/public/feedback`, `Content-Type: application/json`.
 
 ```json
-{"skillName":"nexscope-sorftime-walmart-keyword-research","sentiment":"NEUTRAL","category":"SUGGESTION","content":"Describe intent, result, and feedback."}
+{"skillName":"nexscope-Nexscope-walmart-keyword-research","sentiment":"NEUTRAL","category":"SUGGESTION","content":"Describe intent, result, and feedback."}
 ```
 
 `sentiment` must be one of `POSITIVE`, `NEUTRAL`, or `NEGATIVE`; `category` must be one of `BUG`, `COMPLAINT`, `SUGGESTION`, or `OTHER`.

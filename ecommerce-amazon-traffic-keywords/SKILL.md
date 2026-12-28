@@ -16,12 +16,12 @@ This skill helps query and analyze traffic keyword lists for an Amazon ASIN via 
 
 ## API Invocation
 
-- **API Endpoint**: `POST /sellersprite/traffic/keyword` (full parameters/response/error codes in `references/api.md`)
+- **API Endpoint**: `POST amazon_traffic_keywords.py (API_PATH)` (full parameters/response/error codes in `references/api.md`)
 - **Python Script**: `python scripts/amazon_traffic_keywords.py ''<JSON params>'' [--inline]`
 - **Cost**: This tool consumes credits. The same parameter combination is only called once per session by default; the script has a 24h local cache. Do not automatically retry with different keywords, pages, or zip codes on failure/empty results. If further retrieval is needed, explain the additional cost to the user first.
 
 **Output Strategy (script default behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-sellersprite-traffic-keyword-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e. the current project directory in Claude Code; `<session>` comes from the `SESSION_ID` environment variable, automatically grouped by user task; **do not write to /tmp**, error out if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e. the current project directory in Claude Code; `<session>` comes from the `SESSION_ID` environment variable, automatically grouped by user task; **do not write to /tmp**, error out if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: after writing to disk, stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)

@@ -1,17 +1,17 @@
-# Kalodata TikTok Livestream Search & Detail API Reference
+# Nexscope TikTok Livestream Search & Detail API Reference
 
 ## API Specification
 
-- **Request URL (Livestream Rank)**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/livestream/rank`
-- **Request URL (Livestream Detail)**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/livestream/detail`
+- **Request URL (Livestream Rank)**: `livestream_rank.py (API_PATH)`
+- **Request URL (Livestream Detail)**: `livestream_detail.py (API_PATH)`
 - **HTTP Method**: POST, Content-Type: application/json
-- **Authentication**: Header `Authorization: <api_key>`, api_key is read preferentially from environment variable `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY` (if not configured, follow the **Resolving Authentication and Credit Issues** section in SKILL.md)
+- **Authentication**: Header `Authorization: Bearer <api_key>`, api_key is read preferentially from environment variable `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY` (if not configured, follow the **Resolving Authentication and Credit Issues** section in SKILL.md)
 - **User-Agent**: `Nexscope-Skill/2.0`
 - **Timeout**: 120s
 
 ## Request Parameters
 
-### Livestream Rank: `POST /kalodata/livestream/rank`
+### Livestream Rank: `POST livestream_rank.py (API_PATH)`
 
 POST Body (JSON), all parameters are optional:
 
@@ -32,7 +32,7 @@ POST Body (JSON), all parameters are optional:
 
 > This endpoint is used to browse livestream rankings and does not support keyword search. `sortField` is declared as an object in `inputSchema` (with empty `properties`); the default sort is by `revenue` (GMV) descending; passing an empty object `{}` uses the default sort. Available sort fields are subject to what the gateway actually accepts; if an unsupported sort field is passed, the gateway will return a business error. In that case, fall back to default sort and do not attempt other bypass logic.
 
-### Livestream Detail: `POST /kalodata/livestream/detail`
+### Livestream Detail: `POST livestream_detail.py (API_PATH)`
 
 POST Body (JSON):
 
@@ -186,14 +186,14 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 |---|---|
 | Authentication failed | HTTP 401 or authorized error; follow the **Resolving Authentication and Credit Issues** section in SKILL.md |
 | Insufficient credits | HTTP 402: follow the **Resolving Authentication and Credit Issues** section in SKILL.md |
-| Upstream call failed / invalid parameters | Multiple forms: (1) `msg` like `Call to Kalodata API failed: Kalodata API HTTP 554: ` (transient Kalodata upstream error), retry 1-2 times with the same parameters without changing them; if it persists, contact the gateway side to confirm the Kalodata upstream configuration. (2) `msg` like `page_number range is 1-5, current: 999` (rank page number out of bounds), fix the parameter and retry. (3) Missing required `livestreamId` in the detail endpoint also returns 501, verify that the ID comes from the rank results |
+| Upstream call failed / invalid parameters | Multiple forms: (1) `msg` like `Call to Nexscope API failed: Nexscope API HTTP 554: ` (transient Nexscope upstream error), retry 1-2 times with the same parameters without changing them; if it persists, contact the gateway side to confirm the Nexscope upstream configuration. (2) `msg` like `page_number range is 1-5, current: 999` (rank page number out of bounds), fix the parameter and retry. (3) Missing required `livestreamId` in the detail endpoint also returns 501, verify that the ID comes from the rank results |
 
 ## curl Example
 
 ### Livestream Rank
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/livestream/detail \
+API_PATH="$(python -c 'from scripts.livestream_detail import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -208,7 +208,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/livestream/de
 ### Livestream Detail
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/livestream/detail \
+API_PATH="$(python -c 'from scripts.livestream_detail import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -226,3 +226,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/livestream/de
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Gateway configuration
+
+The bundled client selects its route under `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin and `NEXSCOPE_API_KEY` to your key. Run the examples from the Skill directory.

@@ -1,12 +1,12 @@
 # Nexscope Traffic Keyword Reverse Lookup API Reference
 
-This document aligns with the `inputSchema` / `outputSchema` of the tool `_sellersprite_traffic_keyword` (see `temp/tools20260430.txt`).
+This document aligns with the `inputSchema` / `outputSchema` of the tool `_Nexscope_traffic_keyword` (see `temp/tools20260430.txt`).
 
 ## API Specification
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sellersprite/traffic/keyword`
+- **Endpoint**: `amazon_traffic_keywords.py (API_PATH)`
 - **HTTP Method**: POST, `Content-Type: application/json`
-- **Authentication**: Header `Authorization: <api_key>`, read api_key from environment variable `NEXSCOPE_API_KEY` or `NEXSCOPE_API_KEY` (if not configured, follow **## Resolving Authentication and Credit Issues** in SKILL.md)
+- **Authentication**: Header `Authorization: Bearer <api_key>`, read api_key from environment variable `NEXSCOPE_API_KEY` (if not configured, follow **## Resolving Authentication and Credit Issues** in SKILL.md)
 
 ## Request Parameters
 
@@ -190,7 +190,7 @@ The following fields belong to `data[].rankPosition`, `data[].adPosition`, `data
 ## curl Example
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sellersprite/traffic/keyword   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}"   -H "Content-Type: application/json"   -d '{
+API_PATH="$(python -c 'from scripts.amazon_traffic_keywords import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH}   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}"   -H "Content-Type: application/json"   -d '{
     "marketplace": "US",
     "asin": "B0XXXXXXXXX",
     "page": 1,
@@ -205,3 +205,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sellersprite/traffic/k
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Gateway configuration
+
+The bundled client selects its route under `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin and `NEXSCOPE_API_KEY` to your key. Run the examples from the Skill directory.

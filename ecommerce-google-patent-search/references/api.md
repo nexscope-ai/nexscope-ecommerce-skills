@@ -70,7 +70,7 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 | searchInformation | object | Search information, including `total_results` (total matches), `total_pages` (total pages), and `page_number` (current page) |
 | searchMetadata | object | Search processing metadata |
 | pagination | object | Pagination information (`next`, `current`) |
-| serpapiPagination | object | Upstream pagination information |
+| pagination metadata | object | Upstream pagination information |
 | summary | object | Result summary, including `cpc` classification aggregations and related data; some fields are returned only when aggregating by classification |
 | costToken | integer | Tokens consumed |
 
@@ -105,7 +105,7 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 | authorEtal | boolean | Whether the Scholar result has three or more authors |
 | publicationVenue | string | Scholar result publication venue |
 | urlHostname | string | Scholar result source domain |
-| serpapiLink | string | Result details API link |
+| result details link | string | Result details API link |
 
 ## Error codes
 

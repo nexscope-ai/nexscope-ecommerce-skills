@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.walmart-keyword-research",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Query Walmart US keyword research through Nexscope.",
   "triggers": [
     "Walmart US keyword research"
@@ -10,6 +10,6 @@
     "manifest.json",
     "references/api.md",
     "references/testing.md",
-    "scripts/sorftime_walmart_keyword_research.py"
+    "scripts/market_walmart_keyword_research.py"
   ]
 }

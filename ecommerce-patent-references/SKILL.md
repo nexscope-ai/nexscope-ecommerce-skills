@@ -46,12 +46,12 @@ You must provide at least one of the following two parameters. If both are provi
 
 ## Invocation
 
-- **API Endpoint**: `POST /zhihuiya/patentForwardCitation` (full parameters/response/error codes in `references/api.md`)
+- **API Endpoint**: `POST patent_references.py (API_PATH)` (full parameters/response/error codes in `references/api.md`)
 - **Python Script**: `python scripts/patent_references.py '<JSON params>' [--inline]`
 - **Cost Constraints**: This tool consumes credits. The same parameter combination defaults to a single call per session. The script includes a 24-hour local cache. Do not automatically retry after failure or empty results. Batch requests may contain up to 100 comma-separated patents; confirm the intended batch first.
 
 **Output Strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-zhihuiya-patent-forward-citation-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **writing to /tmp is forbidden** -- error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **writing to /tmp is forbidden** -- error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: print only a summary to stdout after writing to disk (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)

@@ -1,0 +1,21 @@
+{
+  "name": "ecommerce-tiktok-shop",
+  "version": "1.0.5",
+  "description": "Research public TikTok Shop stores and related entities through Nexscope.",
+  "triggers": [
+    "Nexscope TikTok Shop Intelligence"
+  ],
+  "files": [
+    "SKILL.md",
+    "manifest.json",
+    "references/api.md",
+    "references/testing.md",
+    "scripts/tiktok_seller_detail.py",
+    "scripts/tiktok_seller_rank_most_promoted.py",
+    "scripts/tiktok_seller_rank_top_selling.py",
+    "scripts/tiktok_seller_related_creators.py",
+    "scripts/tiktok_seller_related_products.py",
+    "scripts/tiktok_seller_related_videos.py",
+    "scripts/tiktok_seller_search.py"
+  ]
+}

@@ -10,7 +10,7 @@ The endpoint uses the `/api/v1/tools/research/` prefix. Successful HTTP response
 
 ## Request conventions
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorftime/walmart/productAnalysis`
+- **Endpoint**: `market_walmart_product_analysis.py (API_PATH)`
 - **Method**: POST, `Content-Type: application/json`
 - **Authentication**: Header `Authorization: Bearer <api_key>`; Read api_key from `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY`
 - **User-Agent**：`Nexscope-Skill/2.0`
@@ -92,7 +92,7 @@ The business `code` / `msg` fields, if present, remain inside platform `data`; o
 | `requestConsumed` | integer | Upstream consumption for this request; if missing or 0, use the documented consumption for the operation; keep 0 when Nexscope explicitly returns `Code=11` (no data) |
 | `costTime` | integer | Elapsed time in milliseconds |
 | `costToken` | integer | Compatibility field in the business body; read the `X-Cost-Token` response header for independent Nexscope billing |
-| `sourceType` | string | `sorftime` |
+| `sourceType` | string | `Nexscope` |
 
 When Nexscope explicitly returns `Code=11` (no data), the gateway keeps `requestConsumed=0` and `costToken=0` without filling in documented consumption.
 
@@ -127,7 +127,7 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 
 ```bash
 API_KEY="${NEXSCOPE_API_KEY:-$NEXSCOPE_API_KEY}"
-curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorftime/walmart/productAnalysis" \
+API_PATH="$(python -c 'from scripts.market_walmart_product_analysis import API_PATH; print(API_PATH)')" && curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE%/}${API_PATH}" \
   -H "Authorization: $API_KEY" -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
   -H "SESSION_ID: $SESSION_ID" -H "MODE_ID: $MODE_ID" -H "APP_NAME: $APP_NAME" \
@@ -135,7 +135,7 @@ curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorfti
 ```
 
 ```bash
-curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorftime/walmart/productAnalysis" \
+API_PATH="$(python -c 'from scripts.market_walmart_product_analysis import API_PATH; print(API_PATH)')" && curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE%/}${API_PATH}" \
   -H "Authorization: $API_KEY" -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
   -H "SESSION_ID: $SESSION_ID" -H "MODE_ID: $MODE_ID" -H "APP_NAME: $APP_NAME" \
@@ -143,7 +143,7 @@ curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorfti
 ```
 
 ```bash
-curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorftime/walmart/productAnalysis" \
+API_PATH="$(python -c 'from scripts.market_walmart_product_analysis import API_PATH; print(API_PATH)')" && curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE%/}${API_PATH}" \
   -H "Authorization: $API_KEY" -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
   -H "SESSION_ID: $SESSION_ID" -H "MODE_ID: $MODE_ID" -H "APP_NAME: $APP_NAME" \
@@ -155,7 +155,7 @@ curl --max-time 120 -X POST "${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/sorfti
 Tool feedback uses a separate endpoint `POST https://skill-api.nexscope.com/api/v1/public/feedback`, `Content-Type: application/json`.
 
 ```json
-{"skillName":"nexscope-sorftime-walmart-product-analysis","sentiment":"NEUTRAL","category":"SUGGESTION","content":"Describe intent, result, and feedback."}
+{"skillName":"nexscope-Nexscope-walmart-product-analysis","sentiment":"NEUTRAL","category":"SUGGESTION","content":"Describe intent, result, and feedback."}
 ```
 
 `sentiment` must be one of `POSITIVE`, `NEUTRAL`, or `NEGATIVE`; `category` must be one of `BUG`, `COMPLAINT`, `SUGGESTION`, or `OTHER`.

@@ -10,13 +10,13 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 
 ## Operations
 
-### `zhihuiya_query_search_patent`
+### `query_search_patent`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/zhihuiya/querySearchPatent`
-- Package script: `scripts/zhihuiya_query_search_patent.py`
+- Method and gateway path: `POST query_search_patent.py (API_PATH)`
+- Package script: `scripts/query_search_patent.py`
 - Required catalog inputs: `none cataloged`; the script takes one JSON argument whose `queryText` is required
 - Optional catalog inputs: `cliArgs`
 - Optional request sorting: each `sort` item must include `field` (`PBDT_YEARMONTHDAY`, `APD_YEARMONTHDAY`, `ISD`, or `SCORE`) and `order` (`DESC` or `ASC`).
@@ -44,7 +44,7 @@ Package scripts validate their arguments and write only the requested local arti
 ## Example
 
 ```bash
-python scripts/zhihuiya_query_search_patent.py --help
+python scripts/query_search_patent.py --help
 # Run the selected local script with its documented arguments.
 ```
 

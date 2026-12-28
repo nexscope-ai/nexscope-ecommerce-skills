@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce-temu-shop",
+  "version": "1.0.5",
+  "description": "Search and benchmark public Temu shops through Nexscope.",
+  "triggers": [
+    "Nexscope Temu Shop Intelligence"
+  ],
+  "files": [
+    "SKILL.md",
+    "manifest.json",
+    "references/api.md",
+    "references/testing.md",
+    "scripts/temu_category_list.py",
+    "scripts/temu_mall_search.py",
+    "scripts/temu_site_list.py"
+  ]
+}

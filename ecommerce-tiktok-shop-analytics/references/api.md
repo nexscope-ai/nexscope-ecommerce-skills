@@ -1,17 +1,17 @@
-# Kalodata TikTok Shop Search & Detail API Reference
+# Nexscope TikTok Shop Search & Detail API Reference
 
 ## API Specification
 
-- **Request URL (Shop Rank)**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/shop/rank`
-- **Request URL (Shop Detail)**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/shop/detail`
+- **Request URL (Shop Rank)**: `shop_rank.py (API_PATH)`
+- **Request URL (Shop Detail)**: `shop_detail.py (API_PATH)`
 - **HTTP Method**: POST, Content-Type: application/json
-- **Authentication**: Header `Authorization: <api_key>`, api_key is read preferentially from environment variable `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY` (if not configured, follow the **Resolving Authentication and Credit Issues** section in SKILL.md)
+- **Authentication**: Header `Authorization: Bearer <api_key>`, api_key is read preferentially from environment variable `NEXSCOPE_API_KEY`, falling back to `NEXSCOPE_API_KEY` (if not configured, follow the **Resolving Authentication and Credit Issues** section in SKILL.md)
 - **User-Agent**: `Nexscope-Skill/2.0`
 - **Timeout**: 120s
 
 ## Request Parameters
 
-### Shop Rank: `POST /kalodata/shop/rank`
+### Shop Rank: `POST shop_rank.py (API_PATH)`
 
 POST Body (JSON), all parameters are optional:
 
@@ -30,7 +30,7 @@ POST Body (JSON), all parameters are optional:
 
 > Default sort is by `revenue` (GMV) descending, with each record carrying a `rank` position. Available sort fields are subject to what the gateway actually accepts; if an unsupported sort field is passed, fall back to default sort and do not attempt other bypass logic.
 
-### Shop Detail: `POST /kalodata/shop/detail`
+### Shop Detail: `POST shop_detail.py (API_PATH)`
 
 POST Body (JSON):
 
@@ -191,14 +191,14 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 | Parameter missing/invalid | For example, when `shopId` is missing in detail, returns `msg: shopId is a required parameter`; fix according to `msg` and retry |
 | Authentication failed | HTTP 401 or authorized error; follow the **Resolving Authentication and Credit Issues** section in SKILL.md |
 | Insufficient credits | Follow the **Resolving Authentication and Credit Issues** section in SKILL.md |
-| Upstream call failed / parameter out of bounds | Two forms: (1) `msg` like `Call to Kalodata API failed: Kalodata API HTTP 554: ` (transient upstream Kalodata error), retry 1-2 times with the same parameters without changing them. (2) `msg` like `page_number range is 1-5, current: 999` (rank parameter out of bounds), fix the parameter and retry |
+| Upstream call failed / parameter out of bounds | Two forms: (1) `msg` like `Call to Nexscope API failed: Nexscope API HTTP 554: ` (transient upstream Nexscope error), retry 1-2 times with the same parameters without changing them. (2) `msg` like `page_number range is 1-5, current: 999` (rank parameter out of bounds), fix the parameter and retry |
 
 ## curl Example
 
 ### Shop Rank
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/shop/detail \
+API_PATH="$(python -c 'from scripts.shop_detail import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -213,7 +213,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/shop/detail \
 ### Shop Detail
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/shop/detail \
+API_PATH="$(python -c 'from scripts.shop_detail import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/2.0" \
@@ -230,3 +230,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/kalodata/shop/detail \
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Gateway configuration
+
+The bundled client selects its route under `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin and `NEXSCOPE_API_KEY` to your key. Run the examples from the Skill directory.

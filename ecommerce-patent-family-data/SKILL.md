@@ -9,12 +9,12 @@ This skill guides you on how to query patent family information via the Nexscope
 
 ## Invocation
 
-- **API Endpoint**: `POST /zhihuiya/patentFamily` (full parameters/response/error codes in `references/api.md`)
+- **API Endpoint**: `POST patent_family_data.py (API_PATH)` (full parameters/response/error codes in `references/api.md`)
 - **Python Script**: `python scripts/patent_family_data.py '<JSON params>' [--inline]`
 - **Cost Constraints**: This tool consumes credits. The same parameter combination defaults to a single call per session. The script includes a 24-hour local cache. Do not automatically retry after failure or empty results. Batch requests may contain up to 100 comma-separated patents; confirm the intended batch first.
 
 **Output Strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-zhihuiya-patent-family-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **writing to /tmp is forbidden** -- error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **writing to /tmp is forbidden** -- error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: print only a summary to stdout after writing to disk (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -33,7 +33,7 @@ A **patent family** is a collection of patent documents that are related to each
 - **INPADOC Family**: A broader grouping defined by the European Patent Office that links patents sharing at least one common priority, even indirectly.
 - **Nexscope Family**: A proprietary family definition by Nexscope (Nexscope) that extends INPADOC logic with additional heuristics to capture continuations, divisionals, and other related filings.
 
-Each patent in the response carries its own `simpleFamilyId`, `inpadocFamilyId`, and `patsnapFamilyId`, which serve as unique identifiers for the family group under each definition.
+Each patent in the response carries its own `simpleFamilyId`, `inpadocFamilyId`, and `extended family ID`, which serve as unique identifiers for the family group under each definition.
 
 ## Parameter Guide
 
@@ -63,8 +63,8 @@ You must supply at least one of the two lookup parameters. If both are provided,
 | data[].simpleFamily | array | List of Simple Family member patents |
 | data[].inpadocFamilyId | integer | Unique identifier for the INPADOC Family group |
 | data[].inpadocFamily | array | List of INPADOC Family member patents |
-| data[].patsnapFamilyId | integer | Unique identifier for the Nexscope Family group |
-| data[].patsnapFamily | array | List of Nexscope Family member patents |
+| extended family ID | integer | Unique identifier for the Nexscope Family group |
+| extended family members | array | List of Nexscope Family member patents |
 | columns | array | Column definitions for rendering |
 | costToken | integer | Tokens consumed by this request |
 | type | string | Rendering style hint |

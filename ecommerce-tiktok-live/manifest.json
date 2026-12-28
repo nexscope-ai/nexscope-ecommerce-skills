@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce-tiktok-live",
+  "version": "1.0.5",
+  "description": "Research public TikTok commerce livestreams through Nexscope.",
+  "triggers": [
+    "Nexscope TikTok Live Intelligence"
+  ],
+  "files": [
+    "SKILL.md",
+    "manifest.json",
+    "references/api.md",
+    "references/testing.md",
+    "scripts/tiktok_live_detail.py",
+    "scripts/tiktok_live_related_products.py",
+    "scripts/tiktok_live_search.py"
+  ]
+}

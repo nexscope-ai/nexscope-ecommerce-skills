@@ -10,7 +10,7 @@ Use this skill to query Walmart US public product analysis. Read [references/api
 
 ## Request contract
 
-- Endpoint: `POST /api/v1/tools/research/sorftime/walmart/productAnalysis`
+- Endpoint: `POST market_walmart_product_analysis.py (API_PATH)`
 - Required: `operation`: `searchByName`, `detail`, `trend`, or `salesVolume`; `name` or string `productId` as required.
 - Optional: `queryDate`, `queryEndDate`, `pageIndex` where supported.
 - Send only documented fields; reject unknown fields before network access.
@@ -25,7 +25,7 @@ Minimal example:
 
 1. Confirm the requested public entity, market, operation, filters, and expected cost.
 2. Validate parameters against the API reference. Send only documented business fields.
-3. Run `python scripts/sorftime_walmart_product_analysis.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
+3. Run `python scripts/market_walmart_product_analysis.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
 4. Preserve the full response file. Distinguish the Nexscope transport envelope from the inner business response and report `traceId` on errors.
 5. Summarize only returned facts. Preserve missing values as unknown and identify the requested market and operation.
 

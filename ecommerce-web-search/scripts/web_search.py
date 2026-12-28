@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/tsearch/search.
+Nexscope proxy client for the configured research API
 
 Usage:
   python web_search.py '<JSON parameters>'

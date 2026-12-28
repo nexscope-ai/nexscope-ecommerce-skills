@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/seerfar/ozon/keywordMining.
+Nexscope proxy client for the configured research API
 
 Usage:
   python ozon_keyword_mining.py '<JSON parameters>'

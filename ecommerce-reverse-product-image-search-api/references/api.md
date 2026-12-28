@@ -10,13 +10,13 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 
 ## Operations
 
-### `step_3_5_junglescout`
+### `step_3_5_Nexscope`
 
 - Execution mode: `local-script`
 - Callable: `true`
 - Mutation: `false`
 - Gateway path: `none`
-- Upstream semantic path: `scripts/step_3_5_junglescout.py`
+- Upstream semantic path: `scripts/step_3_5_estimates.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
 ### `step_4_merge_rank`
@@ -28,13 +28,13 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 - Upstream semantic path: `scripts/step_4_merge_rank.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `junglescout_sales_estimates`
+### `estimates_sales_estimates`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/tool-jungle-scout/sales-estimates/query`
-- Package script: `scripts/junglescout_sales_estimates.py`
+- Method and gateway path: `POST estimates_sales_estimates.py (API_PATH)`
+- Package script: `scripts/estimates_sales_estimates.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
 ## Nexscope response envelope
@@ -58,7 +58,7 @@ Package scripts validate their arguments and write only the requested local arti
 ## Example
 
 ```bash
-python scripts/step_3_5_junglescout.py --help
+python scripts/step_3_5_estimates.py --help
 # Run the selected local script with its documented arguments.
 ```
 

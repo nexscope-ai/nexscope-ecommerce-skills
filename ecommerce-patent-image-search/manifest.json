@@ -1,0 +1,14 @@
+{
+  "name": "ecommerce-patent-image-search",
+  "version": "1.0.5",
+  "description": "Search for visually similar design patents using an image via the patent database, with filtering by country, legal status, date ranges, and more.",
+  "triggers": [
+    "Search for design patents similar to a product image, find visually matching design patents, or check design patent infringement risk by image."
+  ],
+  "files": [
+    "SKILL.md",
+    "references/api.md",
+    "scripts/patent_image_search.py",
+    "scripts/upload_image.py"
+  ]
+}

@@ -7,10 +7,11 @@
   "operations": [
     {
       "id": "kalodata_product_detail",
-      "summary": "Run the package-local kalodata product detail implementation.",
+      "publicId": "analytics_product_detail",
+      "summary": "Run the package-local Nexscope product detail implementation.",
       "method": "POST",
       "gatewayPath": "/api/v1/tools/research/kalodata/product/detail",
-      "upstreamPath": "scripts/kalodata_product_detail.py",
+      "upstreamPath": "scripts/analytics_product_detail.py",
       "mutation": false,
       "callable": true,
       "executionMode": "gateway-script",

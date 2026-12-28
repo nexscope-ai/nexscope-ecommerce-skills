@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.amazon-product-discovery",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Discover Amazon products.",
   "triggers": [
     "Discover Amazon products."

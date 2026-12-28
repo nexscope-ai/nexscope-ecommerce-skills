@@ -82,130 +82,130 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 - Package script: `scripts/amazon_search_by_image.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `jiimore_get_niche_info`
+### `niche_get_niche_info`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/jiimore/getNicheInfo`
-- Package script: `scripts/jiimore_get_niche_info.py`
+- Method and gateway path: `POST niche_get_niche_info.py (API_PATH)`
+- Package script: `scripts/niche_get_niche_info.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `jiimore_get_niche_info_by_keyword`
+### `niche_get_niche_info_by_keyword`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/jiimore/getNicheInfoByKeyword`
-- Package script: `scripts/jiimore_get_niche_info_by_keyword.py`
+- Method and gateway path: `POST niche_get_niche_info_by_keyword.py (API_PATH)`
+- Package script: `scripts/niche_get_niche_info_by_keyword.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `jiimore_get_niche_review`
+### `niche_get_niche_review`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/jiimore/getNicheReviewFromKeyword`
-- Package script: `scripts/jiimore_get_niche_review.py`
+- Method and gateway path: `POST niche_get_niche_review.py (API_PATH)`
+- Package script: `scripts/niche_get_niche_review.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `jiimore_page_asins_by_asin`
+### `niche_page_asins_by_asin`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/jiimore/pageAsinsByAsin`
-- Package script: `scripts/jiimore_page_asins_by_asin.py`
+- Method and gateway path: `POST niche_page_asins_by_asin.py (API_PATH)`
+- Package script: `scripts/niche_page_asins_by_asin.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `jiimore_product_discovery`
+### `niche_product_discovery`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/jiimore/productDiscovery`
-- Package script: `scripts/jiimore_product_discovery.py`
+- Method and gateway path: `POST niche_product_discovery.py (API_PATH)`
+- Package script: `scripts/niche_product_discovery.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `junglescout_keyword_by_asin`
+### `estimates_keyword_by_asin`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/tool-jungle-scout/keywords/by-asin`
-- Package script: `scripts/junglescout_keyword_by_asin.py`
+- Method and gateway path: `POST estimates_keyword_by_asin.py (API_PATH)`
+- Package script: `scripts/estimates_keyword_by_asin.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `junglescout_keyword_by_keyword`
+### `estimates_keyword_by_keyword`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/tool-jungle-scout/keywords/by-keyword`
-- Package script: `scripts/junglescout_keyword_by_keyword.py`
+- Method and gateway path: `POST estimates_keyword_by_keyword.py (API_PATH)`
+- Package script: `scripts/estimates_keyword_by_keyword.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `junglescout_keyword_history`
+### `estimates_keyword_history`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/tool-jungle-scout/keywords/historical-search-volume`
-- Package script: `scripts/junglescout_keyword_history.py`
+- Method and gateway path: `POST estimates_keyword_history.py (API_PATH)`
+- Package script: `scripts/estimates_keyword_history.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `junglescout_keyword_sov`
+### `estimates_keyword_sov`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/tool-jungle-scout/keywords/share-of-voice`
-- Package script: `scripts/junglescout_keyword_sov.py`
+- Method and gateway path: `POST estimates_keyword_sov.py (API_PATH)`
+- Package script: `scripts/estimates_keyword_sov.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `junglescout_product_database`
+### `estimates_product_database`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/tool-jungle-scout/product-database/query`
-- Package script: `scripts/junglescout_product_database.py`
+- Method and gateway path: `POST estimates_product_database.py (API_PATH)`
+- Package script: `scripts/estimates_product_database.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `junglescout_sales_estimates`
+### `estimates_sales_estimates`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/tool-jungle-scout/sales-estimates/query`
-- Package script: `scripts/junglescout_sales_estimates.py`
+- Method and gateway path: `POST estimates_sales_estimates.py (API_PATH)`
+- Package script: `scripts/estimates_sales_estimates.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `keepa_product_detail`
+### `history_product_detail`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/keepa/productRequest`
-- Package script: `scripts/keepa_product_detail.py`
+- Method and gateway path: `POST history_product_detail.py (API_PATH)`
+- Package script: `scripts/history_product_detail.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `keepa_product_history`
+### `history_product_history`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/keepa/productSeries`
-- Package script: `scripts/keepa_product_history.py`
+- Method and gateway path: `POST history_product_history.py (API_PATH)`
+- Package script: `scripts/history_product_history.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `keepa_product_search`
+### `history_product_search`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/keepa/productSearch`
-- Package script: `scripts/keepa_product_search.py`
+- Method and gateway path: `POST history_product_search.py (API_PATH)`
+- Package script: `scripts/history_product_search.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
 ### `onboarding`
@@ -217,49 +217,49 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 - Upstream semantic path: `scripts/onboarding.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `sellersprite_competitor_lookup`
+### `research_competitor_lookup`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/sellersprite/competitor-lookup`
-- Package script: `scripts/sellersprite_competitor_lookup.py`
+- Method and gateway path: `POST research_competitor_lookup.py (API_PATH)`
+- Package script: `scripts/research_competitor_lookup.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `sellersprite_market_research`
+### `research_market_research`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/sellersprite/market/research`
-- Package script: `scripts/sellersprite_market_research.py`
+- Method and gateway path: `POST research_market_research.py (API_PATH)`
+- Package script: `scripts/research_market_research.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `sellersprite_market_statistics`
+### `research_market_statistics`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/sellersprite/market/statistics`
-- Package script: `scripts/sellersprite_market_statistics.py`
+- Method and gateway path: `POST research_market_statistics.py (API_PATH)`
+- Package script: `scripts/research_market_statistics.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `sellersprite_product_search`
+### `research_product_search`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/sellersprite/productSearch`
-- Package script: `scripts/sellersprite_product_search.py`
+- Method and gateway path: `POST research_product_search.py (API_PATH)`
+- Package script: `scripts/research_product_search.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `sellersprite_traffic_keyword`
+### `research_traffic_keyword`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/sellersprite/traffic/keyword`
-- Package script: `scripts/sellersprite_traffic_keyword.py`
+- Method and gateway path: `POST research_traffic_keyword.py (API_PATH)`
+- Package script: `scripts/research_traffic_keyword.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
 ### `sif_asin_keywords`
@@ -298,22 +298,22 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 - Package script: `scripts/sif_keyword_traffic.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `sorftime_product_detail`
+### `market_product_detail`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/sorftime/amazon/productDetail`
-- Package script: `scripts/sorftime_product_detail.py`
+- Method and gateway path: `POST market_product_detail.py (API_PATH)`
+- Package script: `scripts/market_product_detail.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
-### `sorftime_product_search`
+### `market_product_search`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/sorftime/amazon/productQuery`
-- Package script: `scripts/sorftime_product_search.py`
+- Method and gateway path: `POST market_product_search.py (API_PATH)`
+- Package script: `scripts/market_product_search.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
 ### `upload_image`

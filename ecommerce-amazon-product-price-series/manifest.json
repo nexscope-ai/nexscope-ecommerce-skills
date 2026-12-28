@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.amazon-product-price-series",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Retrieve Amazon product price and metric series.",
   "files": [
     "SKILL.md",

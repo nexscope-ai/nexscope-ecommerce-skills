@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/jiimore/pageAsinsByAsin.
+Nexscope proxy client for the configured research API
 
 Usage:
   python amazon_related_asins.py '<JSON parameters>'

@@ -10,7 +10,7 @@ Use this skill to query TikTok public video rankings from Nexscope. Read [refere
 
 ## Request contract
 
-- Endpoint: `POST /api/v1/tools/research/echotik/listVideoRank`
+- Endpoint: `POST trends_list_video_rank.py (API_PATH)`
 - Required: `date` (`YYYY-MM-DD`), `rankType` (1-3), `region`, `videoRankField` (1-2).
 - Optional: `productCategoryId`, `createdByAi`, `pageNum`, `pageSize` (10-100 in multiples of 10).
 - Send only documented fields; reject unknown fields before network access.
@@ -25,7 +25,7 @@ Minimal example:
 
 1. Confirm the requested public entity, market, operation, filters, and expected cost.
 2. Validate parameters against the API reference. Send only documented business fields.
-3. Run `python scripts/echotik_list_video_rank.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
+3. Run `python scripts/trends_list_video_rank.py '<JSON parameters>' --no-cache` once. Do not probe alternate products, markets, pages, or operations after a paid failure without user approval.
 4. Preserve the full response file. Distinguish the Nexscope transport envelope from the inner business response and report `traceId` on errors.
 5. Summarize only returned facts. Preserve missing values as unknown and identify the requested market and operation.
 

@@ -2,7 +2,7 @@
 
 Base: `NEXSCOPE_PROXY_BASE` (default `https://api.nexscope.ai`). Authentication: `Authorization: Bearer ${NEXSCOPE_API_KEY}`. Every business query consumes credits. No extra seller account or browser plugin is required for these public research capabilities. HTTP 401 is Nexscope authentication failure; 402 is insufficient credits. Keep market/account selection on authorization errors. Never repeat an ambiguous call automatically.
 
-The CLI sends POST JSON to `/api/skill-api/v1/skills/{slug}/run`. Existing `/api/v1/tools/research/` compatibility routes remain available; this expert adds no new API.
+The CLI sends POST requests using the endpoint assigned to each operation. Existing `/api/v1/tools/research/` compatibility routes remain available; this expert adds no new API.
 
 ## Per-API credit references
 

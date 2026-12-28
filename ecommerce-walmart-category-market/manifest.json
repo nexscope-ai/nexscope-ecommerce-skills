@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.walmart-category-market",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Query Walmart US category market research through Nexscope.",
   "triggers": [
     "Walmart US category market research"
@@ -10,6 +10,6 @@
     "manifest.json",
     "references/api.md",
     "references/testing.md",
-    "scripts/sorftime_walmart_category_market.py"
+    "scripts/market_walmart_category_market.py"
   ]
 }

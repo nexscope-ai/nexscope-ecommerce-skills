@@ -1,11 +1,11 @@
 ---
 name: ecommerce.tiktok-creator-analytics
-description: Search TikTok e-commerce creator leaderboards via Kalodata and query detailed profiles for specific creators. Supports viewing top-performing influencer-sellers by region, currency, language, and date range, and using creatorId to retrieve follower count, video/live revenue and GPM, contact information, and associated shops. Trigger when users mention TikTok creator search, TikTok creator ranking, TikTok influencer leaderboard, TikTok creator detail, TikTok creator profile, creator homepage data, creator contact info, TikTok creator search, TikTok creator ranking, TikTok influencer leaderboard, TikTok creator detail, creator analytics, kalodata creator search/detail. Even if the user does not explicitly mention "kalodata", trigger this skill whenever their need involves viewing TikTok creator leaderboards or detailed sales performance data for a specific TikTok creator.
+description: Search TikTok e-commerce creator leaderboards via Nexscope and query detailed profiles for specific creators. Supports viewing top-performing influencer-sellers by region, currency, language, and date range, and using creatorId to retrieve follower count, video/live revenue and GPM, contact information, and associated shops. Trigger when users mention TikTok creator search, TikTok creator ranking, TikTok influencer leaderboard, TikTok creator detail, TikTok creator profile, creator homepage data, creator contact info, TikTok creator search, TikTok creator ranking, TikTok influencer leaderboard, TikTok creator detail, creator analytics, Nexscope creator search/detail. Even if the user does not explicitly mention "Nexscope", trigger this skill whenever their need involves viewing TikTok creator leaderboards or detailed sales performance data for a specific TikTok creator.
 ---
 
-# Kalodata - TikTok Creator Search & Detail
+# Nexscope - TikTok Creator Search & Detail
 
-This skill supports a two-step TikTok creator workflow via the Kalodata data source:
+This skill supports a two-step TikTok creator workflow via the Nexscope data source:
 
 1. Browse creator leaderboards to discover high-performing TikTok Shop creators.
 2. Fetch one creator's full profile and performance detail by `creatorId`.
@@ -51,7 +51,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## Parameter Guide
 
-**Creator ranking (`/kalodata/creator/rank`)**
+**Creator ranking (`creator_rank.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -69,7 +69,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 | engagement_rate | string | No | Engagement-rate filter |
 | sortField | object | No | Sorting specification; pass `{}` for default revenue ranking |
 
-**Creator detail (`/kalodata/creator/detail`)**
+**Creator detail (`creator_detail.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -83,12 +83,12 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## How to Call
 
-- **API Endpoints**: `POST /kalodata/creator/rank` or `POST /kalodata/creator/detail` (see `references/api.md` for full parameters/response/error codes)
+- **API Endpoints**: `POST creator_rank.py (API_PATH)` or `POST creator_detail.py (API_PATH)` (see `references/api.md` for full parameters/response/error codes)
 - **Python Scripts**: `python scripts/creator_rank.py '<JSON parameters>' [--inline]` or `python scripts/creator_detail.py '<JSON parameters>' [--inline]`
 - **Cost constraint**: This tool consumes credits; the same parameter combination in the same session is called only once by default, with 24h local caching in the script. On failure/empty results, do not automatically retry with different keywords, pagination, or filter changes; inform the user before making additional queries.
 
 **Output strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-kalodata-tiktok-creator-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -137,7 +137,7 @@ Run `creator_rank.py` first, choose a row's `creator_id`, then pass that value a
 - The ranking response does not include total/page count; paginate until a page returns fewer than `pageSize` items.
 - `pageNumber` is limited to 1-5 and `pageSize` is limited to 5-100.
 - Transient upstream errors may appear as a nonzero platform code with an upstream failure message. Retry the same parameters once or twice; do not change parameters automatically.
-- Use the matching Kalodata product/video/shop/livestream skills for non-creator entities.
+- Use the matching Nexscope product/video/shop/livestream skills for non-creator entities.
 
 ## User Expression & Scenario Quick Reference
 
@@ -150,7 +150,7 @@ Run `creator_rank.py` first, choose a row's `creator_id`, then pass that value a
 | "TikTok creator leaderboard last 7 days" | Time-windowed ranking |
 | "TikTok creator detail", "creator homepage data" | Creator detail lookup |
 | "Creator contact info", "creator contact" | Contact channels |
-| "kalodata creator search/detail" | Direct data source reference |
+| "Nexscope creator search/detail" | Direct data source reference |
 
 **Not applicable** -- Needs beyond TikTok creators:
 

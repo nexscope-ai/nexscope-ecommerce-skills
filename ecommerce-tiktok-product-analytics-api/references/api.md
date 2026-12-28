@@ -10,13 +10,13 @@ All research-tool gateway paths are absolute paths relative to the `NEXSCOPE_PRO
 
 ## Operations
 
-### `kalodata_product_detail`
+### `analytics_product_detail`
 
 - Execution mode: `gateway-script`
 - Callable: `true`
 - Mutation: `false`
-- Method and gateway path: `POST /api/v1/tools/research/kalodata/product/detail`
-- Package script: `scripts/kalodata_product_detail.py`
+- Method and gateway path: `POST analytics_product_detail.py (API_PATH)`
+- Package script: `scripts/analytics_product_detail.py`
 - Required inputs: `none cataloged`
 - Optional inputs: `cliArgs`
 ## Nexscope response envelope
@@ -40,7 +40,7 @@ Package scripts validate their arguments and write only the requested local arti
 ## Example
 
 ```bash
-python scripts/kalodata_product_detail.py --help
+python scripts/analytics_product_detail.py --help
 # Run the selected local script with its documented arguments.
 ```
 

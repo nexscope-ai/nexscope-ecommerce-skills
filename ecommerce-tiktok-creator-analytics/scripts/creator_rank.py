@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/kalodata/creator/rank.
+Nexscope proxy client for the configured research API
 
 Usage:
   python creator_rank.py '<JSON parameters>'

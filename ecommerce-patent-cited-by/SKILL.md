@@ -16,7 +16,7 @@ Patent citation analysis reveals how influential a patent is within its technolo
 - **5-year citations** (`citedBy5y`): Number of times the patent was cited within 5 years. Indicates medium-term influence.
 - **Simple family citations** (`citedBySimpleFamily`): Count of simple patent family members that cite the patent.
 - **INPADOC family citations** (`citedByInpadocFamily`): Count of INPADOC patent family members that cite the patent.
-- **Nexscope family citations** (`citedByPatsnapFamily`): Count of Nexscope-defined patent family members that cite the patent.
+- **Nexscope family citations** (`extended family citations`): Count of Nexscope-defined patent family members that cite the patent.
 
 ## Parameter Guide
 
@@ -60,7 +60,7 @@ Query: "Get citation data for patent ID abc123def456"
 
 ## Calling the Tool
 
-- **API Endpoint**: `/zhihuiya/patentCited` (full parameters/responses/error codes in `references/api.md`)
+- **API Endpoint**: `patent_cited_by.py (API_PATH)` (full parameters/responses/error codes in `references/api.md`)
 - **Python Script**: `python scripts/patent_cited_by.py '<JSON params>' [--inline]`
 - **Cost constraint**: This tool consumes credits. Within the same session and same parameter combination, it defaults to a single call with a 24-hour local cache. Do not automatically retry with different keywords, pagination, or parameters on failure/empty results. Inform the user of additional credit consumption before continuing retrieval.
 

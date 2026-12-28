@@ -119,7 +119,7 @@ The user expresses business intent in natural language; you map it to **the smal
 - **No pagination**: There is no `page` parameter. Increase `limit` (max 200) to widen the candidate pool; results are sorted by collection time (newest first).
 - **At least one filter required**: Calls with no `keyword` / `nicheName` and no metric filter are rejected.
 - **Snapshot data**: Records are aggregated from historical opportunity reports; new reports refresh the pool over time, but individual records are not real-time.
-- **Niche-level granularity**: The output is niche / keyword level, not ASIN level. To dig into specific products inside a niche, hand off to `nexscope-amazon-search`, `nexscope-keepa-product-search`, etc.
+- **Niche-level granularity**: The output is niche / keyword level, not ASIN level. To dig into specific products inside a niche, hand off to `nexscope-amazon-search`, `nexscope-Nexscope-product-search`, etc.
 
 ## User Expression & Scenario Quick Reference
 

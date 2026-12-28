@@ -7,10 +7,11 @@
   "operations": [
     {
       "id": "kalodata_creator_search",
-      "summary": "Run the package-local kalodata creator search implementation.",
+      "publicId": "analytics_creator_search",
+      "summary": "Run the package-local Nexscope creator search implementation.",
       "method": "POST",
       "gatewayPath": "/api/v1/tools/research/kalodata/creator/rank",
-      "upstreamPath": "scripts/kalodata_creator_search.py",
+      "upstreamPath": "scripts/analytics_creator_search.py",
       "mutation": false,
       "callable": true,
       "executionMode": "gateway-script",

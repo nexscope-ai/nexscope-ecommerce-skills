@@ -1,11 +1,11 @@
 ---
 name: ecommerce.tiktok-shop-analytics
-description: Search TikTok e-commerce store leaderboards via Kalodata and query detailed information for specific stores. Supports viewing high-ranking, high-sales TikTok Shop stores by region, currency, language, and date range, and using shopId to retrieve revenue, sales volume, on-sale product count, self-operated/affiliate/shopping mall channel revenue, and creator collaboration count. Trigger when users mention TikTok store ranking, TikTok shop leaderboard, TikTok top shops, TikTok store ranking, TikTok Shop store ranking, kalodata store search, kalodata store ranking, TikTok store detail, TikTok shop profile, store revenue, store sales, TikTok shop ranking, TikTok shop leaderboard, TikTok top shops, TikTok store ranking, TikTok shop detail, TikTok store detail, kalodata shop search/detail. Even if the user does not explicitly mention "kalodata", trigger this skill whenever their need involves viewing TikTok store leaderboards or detailed data for a specific TikTok store.
+description: Search TikTok e-commerce store leaderboards via Nexscope and query detailed information for specific stores. Supports viewing high-ranking, high-sales TikTok Shop stores by region, currency, language, and date range, and using shopId to retrieve revenue, sales volume, on-sale product count, self-operated/affiliate/shopping mall channel revenue, and creator collaboration count. Trigger when users mention TikTok store ranking, TikTok shop leaderboard, TikTok top shops, TikTok store ranking, TikTok Shop store ranking, Nexscope store search, Nexscope store ranking, TikTok store detail, TikTok shop profile, store revenue, store sales, TikTok shop ranking, TikTok shop leaderboard, TikTok top shops, TikTok store ranking, TikTok shop detail, TikTok store detail, Nexscope shop search/detail. Even if the user does not explicitly mention "Nexscope", trigger this skill whenever their need involves viewing TikTok store leaderboards or detailed data for a specific TikTok store.
 ---
 
-# Kalodata - TikTok Shop Search & Detail
+# Nexscope - TikTok Shop Search & Detail
 
-This skill supports a two-step TikTok shop workflow via the Kalodata data source:
+This skill supports a two-step TikTok shop workflow via the Nexscope data source:
 
 1. Browse TikTok Shop store leaderboards to discover high-performing stores.
 2. Fetch one store's full detail by `shopId`.
@@ -64,7 +64,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## Parameter Guide
 
-**Shop ranking (`/kalodata/shop/rank`)**
+**Shop ranking (`shop_rank.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -79,7 +79,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 | shop_type | string | No | Shop type filter: `BRAND` or `RETAILER` |
 | sortField | object | No | Sorting specification; pass `{}` for default revenue ranking |
 
-**Shop detail (`/kalodata/shop/detail`)**
+**Shop detail (`shop_detail.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -92,12 +92,12 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## How to Call
 
-- **API Endpoints**: `POST /kalodata/shop/rank` or `POST /kalodata/shop/detail` (see `references/api.md` for full parameters/response/error codes)
+- **API Endpoints**: `POST shop_rank.py (API_PATH)` or `POST shop_detail.py (API_PATH)` (see `references/api.md` for full parameters/response/error codes)
 - **Python Scripts**: `python scripts/shop_rank.py '<JSON parameters>' [--inline]` or `python scripts/shop_detail.py '<JSON parameters>' [--inline]`
 - **Cost constraint**: This tool consumes credits; the same parameter combination in the same session is called only once by default, with 24h local caching in the script. On failure/empty results, do not automatically retry with different keywords, pagination, or filter changes; inform the user before making additional queries.
 
 **Output strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-kalodata-tiktok-shop-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -148,7 +148,7 @@ Run `shop_rank.py` first, choose a row's `shop_id`, then pass that value as `sho
 - Detail has no pagination; `data` is a 1-element array for a single shop, with no `total`.
 - Field names differ between the rank and detail endpoints (see Data Fields) -- use the exact names when extracting.
 - Transient upstream errors may appear as a nonzero platform code with an upstream failure message. Retry the same parameters once or twice; do not change parameters automatically.
-- Use the matching Kalodata product/video/creator/livestream skills for non-shop entities.
+- Use the matching Nexscope product/video/creator/livestream skills for non-shop entities.
 
 ## User Expression & Scenario Quick Reference
 
@@ -161,7 +161,7 @@ Run `shop_rank.py` first, choose a row's `shop_id`, then pass that value as `sho
 | "TikTok store ranking last 7 days", "US TikTok store ranking" | Time-windowed / region-filtered ranking |
 | "TikTok store detail", "TikTok shop profile" | Single-store detail lookup |
 | "Store revenue", "store sales", "store creator collaboration count" | Store revenue / sales / creator count |
-| "kalodata shop search/detail" | Direct data source reference |
+| "Nexscope shop search/detail" | Direct data source reference |
 
 **Not applicable** -- Needs beyond TikTok Shop stores:
 

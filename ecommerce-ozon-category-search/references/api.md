@@ -2,9 +2,9 @@
 
 ## API Specification
 
-- **Endpoint**: `${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/seerfar/ozon/categorySearch`
+- **Endpoint**: `ozon_category_search.py (API_PATH)`
 - **HTTP Method**: POST, Content-Type: application/json
-- **Authentication**: Header `Authorization: <api_key>`, api_key is read from the environment variable `NEXSCOPE_API_KEY` (if not configured, follow the **## Resolving Authentication and Credit Issues** section in SKILL.md)
+- **Authentication**: Header `Authorization: Bearer <api_key>`, api_key is read from the environment variable `NEXSCOPE_API_KEY` (if not configured, follow the **## Resolving Authentication and Credit Issues** section in SKILL.md)
 - **User-Agent**: `Nexscope-Skill/1.0`; HTTP timeout 60s
 
 ## Request Parameters
@@ -91,7 +91,7 @@ Metadata includes string `ts` (epoch milliseconds), string `cost` (elapsed milli
 | productPageUrl | string | Unified product page URL, mapped from `productUrl` |
 | categoryInfo | object | Product category attribution information, structure see "categoryInfo Structure" below |
 | sourceType | string | Data source, always `ozon` |
-| sourceTool | string | Source tool, e.g., `Seerfar-Ozon-查类目` |
+| sourceTool | string | Source tool, e.g., `Nexscope-Ozon-查类目` |
 
 > **Unified fields vs original fields**: `productId`/`rating`/`brand`/`monthlySalesUnits`/`monthlySalesRevenue`/`productPageUrl` are backend unified mapping fields, equivalent to the original `sku`/`reviewRating`/`brandName`/`sales`/`revenue`/`productUrl`; choose either one for display, original fields are recommended (semantically more intuitive).
 
@@ -124,7 +124,7 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 ## curl Example
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/seerfar/ozon/categorySearch \
+API_PATH="$(python -c 'from scripts.ozon_category_search import API_PATH; print(API_PATH)')" && curl -X POST ${NEXSCOPE_PROXY_BASE%/}${API_PATH} \
   -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -H "User-Agent: Nexscope-Skill/1.0" \
@@ -187,7 +187,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/seerfar/ozon/categoryS
       "productPageUrl": "https://www.ozon.ru/product/1546459445",
       "categoryInfo": { "...": "same as top-level categoryInfo" },
       "sourceType": "ozon",
-      "sourceTool": "Seerfar-Ozon-查类目"
+      "sourceTool": "Nexscope-Ozon-查类目"
     }
   ],
   "products": [ "..." ],
@@ -204,3 +204,7 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/seerfar/ozon/categoryS
 All API Keys of one Nexscope user share the public API execution request-rate allowance, measured in any rolling 1-second window. The allowed RPS depends on that user's entitlements; it is not a universal 1 RPS. One Skill operation may issue multiple public API requests, each of which uses the allowance.
 
 HTTP 429 with Nexscope outer code `13012` means request-rate exhaustion: honor the response's `Retry-After`. Outer code `13013` means concurrent-request exhaustion, not rate exhaustion; honor `Retry-After` when supplied. Check the HTTP status and outer JSON code separately. Do not automatically replay writes or requests with uncertain outcomes; first reconcile the operation's state.
+
+## Gateway configuration
+
+The bundled client selects its route under `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin and `NEXSCOPE_API_KEY` to your key. Run the examples from the Skill directory.

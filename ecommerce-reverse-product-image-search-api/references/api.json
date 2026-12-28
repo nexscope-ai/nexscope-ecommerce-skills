@@ -7,10 +7,11 @@
   "operations": [
     {
       "id": "step_3_5_junglescout",
-      "summary": "Run the package-local step 3 5 junglescout implementation.",
+      "publicId": "step_3_5_estimates",
+      "summary": "Run the package-local step 3 5 Nexscope implementation.",
       "method": "LOCAL",
       "gatewayPath": null,
-      "upstreamPath": "scripts/step_3_5_junglescout.py",
+      "upstreamPath": "scripts/step_3_5_estimates.py",
       "mutation": false,
       "callable": true,
       "executionMode": "local-script",
@@ -35,10 +36,11 @@
     },
     {
       "id": "junglescout_sales_estimates",
-      "summary": "Run the package-local junglescout sales estimates implementation.",
+      "publicId": "estimates_sales_estimates",
+      "summary": "Run the package-local Nexscope sales estimates implementation.",
       "method": "POST",
       "gatewayPath": "/api/v1/tools/research/tool-jungle-scout/sales-estimates/query",
-      "upstreamPath": "scripts/junglescout_sales_estimates.py",
+      "upstreamPath": "scripts/estimates_sales_estimates.py",
       "mutation": false,
       "callable": true,
       "executionMode": "gateway-script",

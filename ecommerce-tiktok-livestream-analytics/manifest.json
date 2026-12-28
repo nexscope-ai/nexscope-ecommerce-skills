@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.tiktok-livestream-analytics",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Retrieve TikTok livestream rankings and livestream details.",
   "files": [
     "SKILL.md",

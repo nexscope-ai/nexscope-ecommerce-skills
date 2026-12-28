@@ -1,11 +1,11 @@
 ---
 name: ecommerce.tiktok-video-analytics
-description: Search TikTok e-commerce trending promotional video leaderboards via Kalodata and query detailed data for specific videos. Supports viewing high-ranking/high-view/hot-selling promotional videos by region, currency, language, and date range, and using videoId to retrieve views, likes, comments, shares, revenue, GPM, and advertising metrics. Trigger when users mention TikTok video search, TikTok video ranking, TikTok viral video chart, TikTok video detail, video analytics, kalodata video search/detail. Even if the user does not explicitly mention "kalodata", trigger this skill whenever their need involves viewing TikTok trending promotional video leaderboards or detailed sales and engagement data for a specific TikTok video.
+description: Search TikTok e-commerce trending promotional video leaderboards via Nexscope and query detailed data for specific videos. Supports viewing high-ranking/high-view/hot-selling promotional videos by region, currency, language, and date range, and using videoId to retrieve views, likes, comments, shares, revenue, GPM, and advertising metrics. Trigger when users mention TikTok video search, TikTok video ranking, TikTok viral video chart, TikTok video detail, video analytics, Nexscope video search/detail. Even if the user does not explicitly mention "Nexscope", trigger this skill whenever their need involves viewing TikTok trending promotional video leaderboards or detailed sales and engagement data for a specific TikTok video.
 ---
 
-# Kalodata - TikTok Video Search & Detail
+# Nexscope - TikTok Video Search & Detail
 
-This skill supports a two-step TikTok video workflow via the Kalodata data source:
+This skill supports a two-step TikTok video workflow via the Nexscope data source:
 
 1. Browse TikTok Shop video leaderboards to discover high-performing shoppable videos.
 2. Fetch one video's full performance detail by `videoId`.
@@ -49,7 +49,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## Parameter Guide
 
-**Video ranking (`/kalodata/video/rank`)**
+**Video ranking (`video_rank.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -68,7 +68,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 | ads_roas | number | No | Advertising ROAS filter |
 | sortField | object | No | GMV sorting specification, e.g. `{"field":"revenue","type":"DESC"}` |
 
-**Video detail (`/kalodata/video/detail`)**
+**Video detail (`video_detail.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -80,12 +80,12 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## How to Call
 
-- **API Endpoints**: `POST /kalodata/video/rank` or `POST /kalodata/video/detail` (see `references/api.md` for full parameters/response/error codes)
+- **API Endpoints**: `POST video_rank.py (API_PATH)` or `POST video_detail.py (API_PATH)` (see `references/api.md` for full parameters/response/error codes)
 - **Python Scripts**: `python scripts/video_rank.py '<JSON parameters>' [--inline]` or `python scripts/video_detail.py '<JSON parameters>' [--inline]`
 - **Cost constraint**: This tool consumes credits; the same parameter combination in the same session is called only once by default, with 24h local caching in the script. On failure/empty results, do not automatically retry with different keywords, pagination, or filter changes; inform the user before making additional queries.
 
 **Output strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-kalodata-tiktok-video-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -133,7 +133,7 @@ Run `video_rank.py` first, choose a row's `video_id`, then pass that value as `v
 - The ranking response does not include total/page count; result count is `data.length`.
 - `pageNumber` is limited to 1-5 and `pageSize` is limited to 5-100.
 - Transient upstream errors may appear as a nonzero platform code with an upstream failure message. Retry the same parameters once or twice; do not change parameters automatically.
-- Use the matching Kalodata product/creator/shop/livestream skills for non-video entities.
+- Use the matching Nexscope product/creator/shop/livestream skills for non-video entities.
 
 ## User Expression & Scenario Quick Reference
 
@@ -146,7 +146,7 @@ Run `video_rank.py` first, choose a row's `video_id`, then pass that value as `v
 | "TikTok promotional video ranking", "top TikTok videos" | Region-specific shoppable video leaderboard |
 | "TikTok video detail", "TikTok promotional video data" | Single video detail lookup |
 | "Video views", "video engagement data", "video GPM" | Video engagement or monetization metrics |
-| "kalodata video search/detail" | Direct data source reference |
+| "Nexscope video search/detail" | Direct data source reference |
 
 **Not applicable** -- Needs beyond TikTok videos:
 

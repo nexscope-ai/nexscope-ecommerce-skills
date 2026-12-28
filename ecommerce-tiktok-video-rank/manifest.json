@@ -1,15 +1,15 @@
 {
   "name": "ecommerce.tiktok-video-rank",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Query TikTok public video rankings from Nexscope.",
   "triggers": [
-    "TikTok public video rankings from EchoTik"
+    "TikTok public video rankings from Nexscope"
   ],
   "files": [
     "SKILL.md",
     "manifest.json",
     "references/api.md",
     "references/testing.md",
-    "scripts/echotik_list_video_rank.py"
+    "scripts/trends_list_video_rank.py"
   ]
 }

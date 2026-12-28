@@ -9,12 +9,12 @@ This skill guides you on how to query and analyze Amazon niche market data by a 
 
 ## How to Invoke
 
-- **API Endpoint**: `POST /jiimore/getNicheInfoByAsin` (complete params/response/error codes in `references/api.md`)
+- **API Endpoint**: `POST amazon_niche_info_by_asin.py (API_PATH)` (complete params/response/error codes in `references/api.md`)
 - **Python Script**: `python scripts/amazon_niche_info_by_asin.py '<JSON params>' [--inline]`
 - **Cost constraint**: This tool consumes credits; the same session and parameter combination is called only once by default, with a 24h local cache in the script. On failure or empty results, do not automatically retry with different ASINs, marketplaces, or relaxed filters; inform the user about additional consumption before continuing to search.
 
 **Output strategy (script default behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-jiimore-get-niche-info-by-asin-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e. the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` env var, auto-grouped by user task; **do not write to /tmp**, error if current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e. the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` env var, auto-grouped by user task; **do not write to /tmp**, error if current directory is not writable)
 - Response body <= 8 KB: print full JSON to stdout after saving
 - Response body > 8 KB: print only summary to stdout after saving (top-level fields, common counts like `costToken`, length of largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still saves to disk)

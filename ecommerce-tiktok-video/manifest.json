@@ -1,0 +1,18 @@
+{
+  "name": "ecommerce-tiktok-video",
+  "version": "1.0.5",
+  "description": "Research public TikTok videos and commerce relationships through Nexscope.",
+  "triggers": [
+    "Nexscope TikTok Video Intelligence"
+  ],
+  "files": [
+    "SKILL.md",
+    "manifest.json",
+    "references/api.md",
+    "references/testing.md",
+    "scripts/tiktok_video_detail.py",
+    "scripts/tiktok_video_related_products.py",
+    "scripts/tiktok_video_reviews.py",
+    "scripts/tiktok_video_search.py"
+  ]
+}

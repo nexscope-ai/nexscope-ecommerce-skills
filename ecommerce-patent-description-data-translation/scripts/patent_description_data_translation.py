@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standard-library proxy client for /zhihuiya/descriptionDataTranslated."""
+"""Standard-library proxy client for the configured endpoint"""
 import json
 import os
 import sys

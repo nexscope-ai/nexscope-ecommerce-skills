@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.tiktok-product-search",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Search TikTok products.",
   "triggers": [
     "Search TikTok products."
@@ -8,6 +8,6 @@
   "files": [
     "SKILL.md",
     "references/api.md",
-    "scripts/echotik_list_product.py"
+    "scripts/trends_list_product.py"
   ]
 }

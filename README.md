@@ -25,6 +25,10 @@ git clone https://github.com/nexscope-ai/nexscope-ecommerce-skills.git
 cd nexscope-ecommerce-skills
 ```
 
+### Updating existing installations
+
+Use the directory and Skill name shown in the catalog for a new installation. Existing local copies can keep running. In a full checkout, former Python entry points forward to the current scripts. If you copy only one folder, use the current directory with its bundled scripts and references. The forwarding files alone are not complete Skills.
+
 ### 2. Install the skills you need
 
 Preview every available skill with the Skills CLI:
@@ -165,12 +169,12 @@ Examples:
 
 | Skill | What it does |
 |---|---|
-| [`chuhaijiang-tiktok-product`](./ecommerce-chuhaijiang-tiktok-product/) | Search TikTok products and inspect details, trends, creators, videos, and related commerce data. |
-| [`chuhaijiang-tiktok-shop`](./ecommerce-chuhaijiang-tiktok-shop/) | Search TikTok shops and inspect shop details, rankings, products, creators, and videos. |
-| [`chuhaijiang-tiktok-creator`](./ecommerce-chuhaijiang-tiktok-creator/) | Search TikTok creators and inspect profiles, rankings, products, videos, and live streams. |
-| [`chuhaijiang-tiktok-live`](./ecommerce-chuhaijiang-tiktok-live/) | Inspect TikTok live streams, rankings, and related products. |
-| [`chuhaijiang-tiktok-video`](./ecommerce-chuhaijiang-tiktok-video/) | Search TikTok videos and inspect details, rankings, and related products. |
-| [`chuhaijiang-tiktok-ads`](./ecommerce-chuhaijiang-tiktok-ads/) | Search TikTok ads and creatives and inspect details and related products. |
+| [`tiktok-product`](./ecommerce-tiktok-product/) | Search TikTok products and inspect details, trends, creators, videos, and related commerce data. |
+| [`tiktok-shop`](./ecommerce-tiktok-shop/) | Search TikTok shops and inspect shop details, rankings, products, creators, and videos. |
+| [`tiktok-creator`](./ecommerce-tiktok-creator/) | Search TikTok creators and inspect profiles, rankings, products, videos, and live streams. |
+| [`tiktok-live`](./ecommerce-tiktok-live/) | Inspect TikTok live streams, rankings, and related products. |
+| [`tiktok-video`](./ecommerce-tiktok-video/) | Search TikTok videos and inspect details, rankings, and related products. |
+| [`tiktok-ads`](./ecommerce-tiktok-ads/) | Search TikTok ads and creatives and inspect details and related products. |
 | [`tiktok-batch-product-detail`](./ecommerce-tiktok-batch-product-detail/) | Retrieve batch TikTok product details. |
 | [`tiktok-creator-analytics`](./ecommerce-tiktok-creator-analytics/) | Retrieve TikTok creator rankings and creator-level analytics. |
 | [`tiktok-creator-search-api`](./ecommerce-tiktok-creator-search-api/) | Search TikTok ecommerce creator rankings by market and date range. |
@@ -213,7 +217,7 @@ Examples:
 |---|---|
 | [`design-similarity-search`](./ecommerce-design-similarity-search/) | Find visually similar design registrations with optional semantic reranking, or retrieve exact registration details. |
 | [`google-patent-search`](./ecommerce-google-patent-search/) | Search Google Patents by keyword and filters. |
-| [`maidalv-product-tro-detection`](./ecommerce-maidalv-product-tro-detection/) | Assess product imagery for IP risk and screen print-on-demand artwork for similar IP and available TRO leads. |
+| [`product-tro-detection`](./ecommerce-product-tro-detection/) | Assess product imagery for IP risk and screen print-on-demand artwork for similar IP and available TRO leads. |
 | [`patent-abstract-image-data`](./ecommerce-patent-abstract-image-data/) | Retrieve patent abstract image data. |
 | [`patent-cited-by`](./ecommerce-patent-cited-by/) | Retrieve patents that cite a specified patent. |
 | [`patent-claims`](./ecommerce-patent-claims/) | Retrieve original patent claims and claim counts. |
@@ -228,15 +232,15 @@ Examples:
 | [`patent-references`](./ecommerce-patent-references/) | Retrieve references cited by a patent. |
 | [`patent-search-api`](./ecommerce-patent-search-api/) | Search patents with Analytics query expressions and return matching patent identifiers and publication numbers. |
 | [`patent-title-abstract-translation`](./ecommerce-patent-title-abstract-translation/) | Retrieve translated patent titles and abstracts. |
-| [`ruiguan-copyright-detection`](./ecommerce-ruiguan-copyright-detection/) | Detect image copyright infringement risks by comparing against a database of registered copyrighted works. |
-| [`ruiguan-detection-patent-design`](./ecommerce-ruiguan-detection-patent-design/) | Detect design patent infringement risks by comparing a product image against a global design patent database across more than 25 jurisdictions. |
-| [`ruiguan-gun-parts-search`](./ecommerce-ruiguan-gun-parts-search/) | Check product images against a database of policy-violating items using visual similarity. |
-| [`ruiguan-trademark-graphic-detection`](./ecommerce-ruiguan-trademark-graphic-detection/) | Detect graphic trademarks in product images by comparing against registered trademark databases across multiple regions. |
+| [`copyright-detection`](./ecommerce-copyright-detection/) | Detect image copyright infringement risks by comparing against a database of registered copyrighted works. |
+| [`detection-patent-design`](./ecommerce-detection-patent-design/) | Detect design patent infringement risks by comparing a product image against a global design patent database across more than 25 jurisdictions. |
+| [`gun-parts-search`](./ecommerce-gun-parts-search/) | Check product images against a database of policy-violating items using visual similarity. |
+| [`trademark-graphic-detection`](./ecommerce-trademark-graphic-detection/) | Detect graphic trademarks in product images by comparing against registered trademark databases across multiple regions. |
 | [`text-trademark-detector`](./ecommerce-text-trademark-detector/) | Detect trademark risks in product titles and text. |
 | [`trademark-text-detection`](./ecommerce-trademark-text-detection/) | Screen product text by jurisdiction and review the detector field reference. |
 | [`utility-patent-detector`](./ecommerce-utility-patent-detector/) | Check products for utility patent similarity. |
-| [`zhihuiya-patent-image-search`](./ecommerce-zhihuiya-patent-image-search/) | Search for visually similar design patents using an image, with country, legal status, and date filters. |
-| [`zhihuiya-utility-patent-image-search`](./ecommerce-zhihuiya-utility-patent-image-search/) | Search for visually similar utility model patents using an image, with country, legal status, and date filters. |
+| [`patent-image-search`](./ecommerce-patent-image-search/) | Search for visually similar design patents using an image, with country, legal status, and date filters. |
+| [`utility-patent-image-search`](./ecommerce-utility-patent-image-search/) | Search for visually similar utility model patents using an image, with country, legal status, and date filters. |
 
 These skills support research and screening workflows. Their results are not legal advice and do not replace review by a qualified intellectual property professional.
 
@@ -271,10 +275,10 @@ These skills support research and screening workflows. Their results are not leg
 | [`shopee-product-search`](./ecommerce-shopee-product-search/) | Search Shopee product information and metrics. |
 | [`shopify-product-query`](./ecommerce-shopify-product-query/) | Query Shopify products with filters. |
 | [`shopify-store-query`](./ecommerce-shopify-store-query/) | Query Shopify stores with filters. |
-| [`geekbi-temu-market-research`](./ecommerce-geekbi-temu-market-research/) | Inspect Temu market trends, category opportunities, and sales distributions. |
-| [`geekbi-temu-product`](./ecommerce-geekbi-temu-product/) | Search Temu products and inspect product details and recent history. |
-| [`geekbi-temu-search-by-image`](./ecommerce-geekbi-temu-search-by-image/) | Find visually similar Temu products using the supported temporary image upload workflow. |
-| [`geekbi-temu-shop`](./ecommerce-geekbi-temu-shop/) | Search Temu shops and inspect shop details and recent performance. |
+| [`temu-market-research`](./ecommerce-temu-market-research/) | Inspect Temu market trends, category opportunities, and sales distributions. |
+| [`temu-product`](./ecommerce-temu-product/) | Search Temu products and inspect product details and recent history. |
+| [`temu-search-by-image`](./ecommerce-temu-search-by-image/) | Find visually similar Temu products using the supported temporary image upload workflow. |
+| [`temu-shop`](./ecommerce-temu-shop/) | Search Temu shops and inspect shop details and recent performance. |
 | [`temu-category-search`](./ecommerce-temu-category-search/) | Search Temu categories. |
 | [`temu-product-source-query`](./ecommerce-temu-product-source-query/) | Query Temu products for sourcing research. |
 | [`temu-store-source-query`](./ecommerce-temu-store-source-query/) | Query Temu stores for sourcing research. |

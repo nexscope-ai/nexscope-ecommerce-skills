@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/ruiguan/utilityPatentDetection.
+Nexscope proxy client for the configured research API
 
 Usage:
   python utility_patent_detector.py '<JSON parameters>'

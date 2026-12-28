@@ -1,6 +1,6 @@
 {
   "name": "ecommerce.tiktok-product-analytics-api",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Retrieve price, sales, revenue, commission, lifecycle, and shop data for a specific TikTok product.",
   "triggers": [
     "Retrieve price, sales, revenue, commission, lifecycle, and shop data for a specific TikTok product."
@@ -12,6 +12,6 @@
     "references/credentials.md",
     "references/testing.md",
     "references/workflow.md",
-    "scripts/kalodata_product_detail.py"
+    "scripts/analytics_product_detail.py"
   ]
 }

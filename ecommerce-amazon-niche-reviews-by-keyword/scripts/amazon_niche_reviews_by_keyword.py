@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nexscope proxy client for /api/v1/tools/research/jiimore/getNicheReviewFromKeyword.
+Nexscope proxy client for the configured research API
 
 Usage:
   python amazon_niche_reviews_by_keyword.py '<JSON parameters>'

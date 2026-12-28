@@ -22,6 +22,8 @@ Route Amazon product-selection work across market, keyword, competitor, trend, r
 
 ## Operation Catalog
 
+Use `publicId` where present, otherwise `id`. The original operation ID remains valid. Run the script listed in `upstreamPath`.
+
 | Operation | Mode | Mutation | Callable |
 |---|---|---:|---:|
 | `aba_query` | gateway-script | no | yes |
@@ -32,39 +34,39 @@ Route Amazon product-selection work across market, keyword, competitor, trend, r
 | `amazon_reviews` | gateway-script | no | yes |
 | `amazon_search` | gateway-script | no | yes |
 | `amazon_search_by_image` | gateway-script | no | yes |
-| `jiimore_get_niche_info` | gateway-script | no | yes |
-| `jiimore_get_niche_info_by_keyword` | gateway-script | no | yes |
-| `jiimore_get_niche_review` | gateway-script | no | yes |
-| `jiimore_page_asins_by_asin` | gateway-script | no | yes |
-| `jiimore_product_discovery` | gateway-script | no | yes |
-| `junglescout_keyword_by_asin` | gateway-script | no | yes |
-| `junglescout_keyword_by_keyword` | gateway-script | no | yes |
-| `junglescout_keyword_history` | gateway-script | no | yes |
-| `junglescout_keyword_sov` | gateway-script | no | yes |
-| `junglescout_product_database` | gateway-script | no | yes |
-| `junglescout_sales_estimates` | gateway-script | no | yes |
-| `keepa_product_detail` | gateway-script | no | yes |
-| `keepa_product_history` | gateway-script | no | yes |
-| `keepa_product_search` | gateway-script | no | yes |
+| `niche_get_niche_info` | gateway-script | no | yes |
+| `niche_get_niche_info_by_keyword` | gateway-script | no | yes |
+| `niche_get_niche_review` | gateway-script | no | yes |
+| `niche_page_asins_by_asin` | gateway-script | no | yes |
+| `niche_product_discovery` | gateway-script | no | yes |
+| `estimates_keyword_by_asin` | gateway-script | no | yes |
+| `estimates_keyword_by_keyword` | gateway-script | no | yes |
+| `estimates_keyword_history` | gateway-script | no | yes |
+| `estimates_keyword_sov` | gateway-script | no | yes |
+| `estimates_product_database` | gateway-script | no | yes |
+| `estimates_sales_estimates` | gateway-script | no | yes |
+| `history_product_detail` | gateway-script | no | yes |
+| `history_product_history` | gateway-script | no | yes |
+| `history_product_search` | gateway-script | no | yes |
 | `onboarding` | local-script | no | yes |
-| `sellersprite_competitor_lookup` | gateway-script | no | yes |
-| `sellersprite_market_research` | gateway-script | no | yes |
-| `sellersprite_market_statistics` | gateway-script | no | yes |
-| `sellersprite_product_search` | gateway-script | no | yes |
-| `sellersprite_traffic_keyword` | gateway-script | no | yes |
+| `research_competitor_lookup` | gateway-script | no | yes |
+| `research_market_research` | gateway-script | no | yes |
+| `research_market_statistics` | gateway-script | no | yes |
+| `research_product_search` | gateway-script | no | yes |
+| `research_traffic_keyword` | gateway-script | no | yes |
 | `sif_asin_keywords` | gateway-script | no | yes |
 | `sif_asin_summary` | gateway-script | no | yes |
 | `sif_keyword_overview` | gateway-script | no | yes |
 | `sif_keyword_traffic` | gateway-script | no | yes |
-| `sorftime_product_detail` | gateway-script | no | yes |
-| `sorftime_product_search` | gateway-script | no | yes |
+| `market_product_detail` | gateway-script | no | yes |
+| `market_product_search` | gateway-script | no | yes |
 | `upload_image` | gateway-script | yes | yes |
 
 The machine-readable source of truth is `references/api.json`. Field-level payload rules remain operation-specific; do not invent identifiers, filters, credentials, or marketplace facts.
 
 ## API Invocation
 
-Every research-tool request must use the full path recorded in `references/api.json`, beginning with `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin only; never call a legacy short path such as `/amazon/**`, `/kalodata/**`, or `/aigc/**` directly.
+Every research-tool request must use the full path recorded in `references/api.json`, beginning with `/api/v1/tools/research/`. Set `NEXSCOPE_PROXY_BASE` to the gateway origin only; never call a legacy short path such as `/amazon/**`, or `/aigc/**` directly.
 
 Run only the package-local script recorded in the selected operation's `upstreamPath`. Business/tool operations may use the Nexscope proxy; authorization/account operations use their configured Agent/Login service, and third-party connectors use their documented provider endpoint. Never invoke a script from another Skill.
 

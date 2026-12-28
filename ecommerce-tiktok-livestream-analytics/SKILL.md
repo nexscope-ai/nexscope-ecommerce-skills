@@ -1,11 +1,11 @@
 ---
 name: ecommerce.tiktok-livestream-analytics
-description: Search TikTok e-commerce livestream leaderboards via Kalodata and query detailed data for specific livestreams. Supports viewing high-ranking, high-sales TikTok shopping livestreams by region, currency, language, and date range, and using livestreamId to retrieve revenue, viewers, duration, GPM, and number of products sold. Trigger when users mention TikTok livestream ranking, TikTok live ranking, TikTok top livestreams, TikTok live shopping ranking, TikTok livestream detail, TikTok live data, live viewers, kalodata livestream search, kalodata livestream ranking, TikTok livestream ranking, TikTok live ranking, TikTok top livestreams, TikTok live shopping ranking, TikTok livestream detail, kalodata livestream search/detail, live analytics. Even if the user does not explicitly mention "kalodata", trigger this skill whenever their need involves viewing TikTok livestream leaderboards or detailed data for a specific TikTok livestream.
+description: Search TikTok e-commerce livestream leaderboards via Nexscope and query detailed data for specific livestreams. Supports viewing high-ranking, high-sales TikTok shopping livestreams by region, currency, language, and date range, and using livestreamId to retrieve revenue, viewers, duration, GPM, and number of products sold. Trigger when users mention TikTok livestream ranking, TikTok live ranking, TikTok top livestreams, TikTok live shopping ranking, TikTok livestream detail, TikTok live data, live viewers, Nexscope livestream search, Nexscope livestream ranking, TikTok livestream ranking, TikTok live ranking, TikTok top livestreams, TikTok live shopping ranking, TikTok livestream detail, Nexscope livestream search/detail, live analytics. Even if the user does not explicitly mention "Nexscope", trigger this skill whenever their need involves viewing TikTok livestream leaderboards or detailed data for a specific TikTok livestream.
 ---
 
-# Kalodata - TikTok Livestream Search & Detail
+# Nexscope - TikTok Livestream Search & Detail
 
-This skill supports a two-step TikTok livestream workflow via the Kalodata data source:
+This skill supports a two-step TikTok livestream workflow via the Nexscope data source:
 
 1. Browse TikTok Shop livestream leaderboards to discover top-performing shoppable livestreams.
 2. Fetch one livestream's full performance detail by `livestreamId`.
@@ -24,7 +24,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## Data Fields
 
-**Ranking rows** (each item in `data` from `/kalodata/livestream/rank`):
+**Ranking rows** (each item in `data` from `livestream_rank.py (API_PATH)`):
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -40,7 +40,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 | views | integer | Total views (note: RANK uses `views`) |
 | record_type | string | Record type (e.g. `SHORT`) |
 
-**Detail rows** (the single item in `data` from `/kalodata/livestream/detail`):
+**Detail rows** (the single item in `data` from `livestream_detail.py (API_PATH)`):
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -61,7 +61,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## Parameter Guide
 
-**Livestream ranking (`/kalodata/livestream/rank`)** -- all parameters optional:
+**Livestream ranking (`livestream_rank.py (API_PATH)`)** -- all parameters optional:
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -78,7 +78,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 | followers_range | string | No | Creator follower range filter |
 | sortField | object | No | Sorting specification; pass `{}` for the default ranking order |
 
-**Livestream detail (`/kalodata/livestream/detail`)**:
+**Livestream detail (`livestream_detail.py (API_PATH)`)**:
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -90,12 +90,12 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## How to Call
 
-- **API Endpoints**: `POST /kalodata/livestream/rank` (leaderboard) or `POST /kalodata/livestream/detail` (detail) (see `references/api.md` for full parameters/response/error codes)
+- **API Endpoints**: `POST livestream_rank.py (API_PATH)` (leaderboard) or `POST livestream_detail.py (API_PATH)` (detail) (see `references/api.md` for full parameters/response/error codes)
 - **Python Scripts**: `python scripts/livestream_rank.py '<JSON parameters>' [--inline]` (leaderboard) or `python scripts/livestream_detail.py '<JSON parameters>' [--inline]` (detail)
 - **Cost constraint**: This tool consumes credits; the same parameter combination in the same session is called only once by default, with 24h local caching in the script. On failure/empty results, do not automatically retry with different keywords, pagination, or filter changes; inform the user before making additional queries.
 
 **Output strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-kalodata-tiktok-livestream-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -148,9 +148,9 @@ Run `livestream_rank.py` first, choose a row's `livestream_id`, then pass that v
 - **No total/page count**: Neither response includes `total` or page-count fields; paginate the ranking until a page returns fewer than `pageSize` items.
 - **Field names/types differ between endpoints**: DETAIL uses `viewers` (RANK uses `views`); DETAIL `revenue` is a **number** (RANK `revenue` is a **string**); DETAIL has `gpm` and lacks `unit_price` (RANK has `unit_price` and lacks `gpm`). Do not assume field names/types carry over.
 - **Data delay**: Both endpoints may have a statistical delay (T+1).
-- **Transient upstream errors**: The gateway may occasionally return a nonzero platform code with an upstream failure `msg` (a transient upstream Kalodata error). Retry the same parameters once or twice; do not change parameters.
+- **Transient upstream errors**: The gateway may occasionally return a nonzero platform code with an upstream failure `msg` (a transient upstream Nexscope error). Retry the same parameters once or twice; do not change parameters.
 - **Unsupported sort/filter**: If a requested `sortField` is not accepted by the gateway, do NOT attempt workarounds -- inform the user and fall back to the default ranking order.
-- **Use the matching Kalodata skills for non-livestream entities**: creator/product/video/shop rankings or details.
+- **Use the matching Nexscope skills for non-livestream entities**: creator/product/video/shop rankings or details.
 
 ## User Expression & Scenario Quick Reference
 
@@ -161,14 +161,14 @@ Run `livestream_rank.py` first, choose a row's `livestream_id`, then pass that v
 | "TikTok live leaderboard", "TikTok live ranking" | Livestream ranking lookup |
 | "TikTok hot livestreams", "top TikTok livestreams" | Livestream leaderboard by region |
 | "TikTok live ranking last 7 days", "US TikTok live ranking" | Time-windowed / region-filtered ranking |
-| "Kalodata live leaderboard" | Direct data source reference |
+| "Nexscope live leaderboard" | Direct data source reference |
 | "TikTok livestream detail", "TikTok live data" | Single livestream detail lookup |
 | "Viewers for this livestream", "How much did this livestream sell" | Viewers / revenue / GPM for a specific livestream |
-| "TikTok livestream detail", "kalodata livestream search/detail" | Direct detail/rank fetch |
+| "TikTok livestream detail", "Nexscope livestream search/detail" | Direct detail/rank fetch |
 
 **Not applicable** -- Needs beyond TikTok livestreams:
 
-- TikTok creator/product/video/shop rankings or details (use the corresponding Kalodata skills)
+- TikTok creator/product/video/shop rankings or details (use the corresponding Nexscope skills)
 - A livestream's detail without a known `livestreamId` (first obtain the ID via the ranking endpoint)
 - Amazon / Shopify / 1688 / other platforms' livestream data
 - TikTok ad campaign management or content creation

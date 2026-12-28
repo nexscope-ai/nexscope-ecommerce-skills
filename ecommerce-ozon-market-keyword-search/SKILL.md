@@ -47,7 +47,7 @@ All range filters are `{min, max}` objects; supply either or both bounds. Only `
 
 ## Calling the Tool
 
-- **API Endpoint**: `/seerfar/ozon/marketKeywordSearch` (full parameters/responses/error codes in `references/api.md`)
+- **API Endpoint**: `ozon_market_keyword_search.py (API_PATH)` (full parameters/responses/error codes in `references/api.md`)
 - **Python Script**: `python scripts/ozon_market_keyword_search.py '<JSON params>' [--inline]`
 - **Cost constraint**: This tool consumes credits. Within the same session and same parameter combination, it defaults to a single call with a 24-hour local cache. Do not automatically retry with different keywords, pagination, or parameters on failure/empty results. Inform the user of additional credit consumption before continuing retrieval.
 

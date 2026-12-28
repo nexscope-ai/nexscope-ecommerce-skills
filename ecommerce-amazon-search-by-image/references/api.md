@@ -17,7 +17,7 @@ POST Body（JSON）：
 | sort | string | No | Sort by price, rating, or review count. Values: `default` (default), `price-asc-rank` (price low to high), `price-desc-rank` (price high to low), `rating-asc-rank` (rating low to high), `rating-desc-rank` (rating high to low), `ratings-asc-rank` (review count low to high), `ratings-desc-rank` (review count high to low) |
 | deliveryZip | string | No | Domestic delivery postal code or city. If omitted by the user, the marketplace (country) default postal code is used. Maximum length: 1000. Defaults: United States=10001, United Kingdom=EC1A 1BB, Germany=10115, France=75001, Italy=00100, Spain=28001, Japan=100-0001, India=110034 |
 | countryOrAreaCode | string | No | International delivery country code (e.g. CN, JP, KR, TW, HK, MO, SG, TH, VN, PH, MY). A domestic postal address and an international country/region code cannot both be specified. The India marketplace does not support delivery to an external country or region. Maximum length: 1000 |
-| aggregateByKeepaData | boolean | No | Whether to aggregate Nexscope data (sales rank, monthly sales, FBA fees, dimensions, etc.) |
+| aggregateHistory | boolean | No | Whether to aggregate Nexscope data (sales rank, monthly sales, FBA fees, dimensions, etc.) |
 
 
 ## Nexscope response envelope
@@ -67,7 +67,7 @@ Core fields returned for each product:
 | sourceTool | string | Source tool |
 | sourceType | string | Source type |
 
-Aggregated Nexscope fields (returned when `aggregateByKeepaData` is true):
+Aggregated Nexscope fields (returned when `aggregateHistory` is true):
 
 | Field | Type | Description |
 |------|------|------|
@@ -129,7 +129,7 @@ HTTP 200 does not prove business success. Read only the numeric outer platform `
 
 ```bash
 curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/amazon/searchByImage \
-  -H "Authorization: $nexscopeAGENT_API_KEY" \
+  -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "imageUrl": "https://m.media-amazon.com/images/I/61pAlIX8SZL._AC_SY575_.jpg",
@@ -141,22 +141,14 @@ curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/amazon/searchByImage \
 ### Nexscope Aggregation Example
 
 ```bash
-curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/amazon/searchByImage \
-  -H "Authorization: $nexscopeAGENT_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "imageUrl": "https://m.media-amazon.com/images/I/61pAlIX8SZL._AC_SY575_.jpg",
-    "amazonDomain": "amazon.com",
-    "sort": "price-asc-rank",
-    "aggregateByKeepaData": true
-  }'
+python scripts/amazon_search_by_image.py '{"imageUrl":"https://m.media-amazon.com/images/I/61pAlIX8SZL._AC_SY575_.jpg","amazonDomain":"amazon.com","sort":"price-asc-rank","aggregateHistory":true}'
 ```
 
 ### International Delivery Example
 
 ```bash
 curl -X POST ${NEXSCOPE_PROXY_BASE}/api/v1/tools/research/amazon/searchByImage \
-  -H "Authorization: $nexscopeAGENT_API_KEY" \
+  -H "Authorization: Bearer ${NEXSCOPE_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "imageUrl": "https://m.media-amazon.com/images/I/61pAlIX8SZL._AC_SY575_.jpg",

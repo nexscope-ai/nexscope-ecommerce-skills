@@ -1,6 +1,6 @@
 {
   "name": "ecommerce-amazon-product-history",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Retrieve Amazon product history and product details.",
   "files": [
     "manifest.json",

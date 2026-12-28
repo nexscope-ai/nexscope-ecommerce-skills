@@ -1,11 +1,11 @@
 ---
 name: ecommerce.tiktok-product-analytics
-description: Query TikTok e-commerce product leaderboards via Kalodata and query detailed data for specific products. Supports viewing high-ranking/hot-selling products by region, currency, language, and date range, and using productId to retrieve price range, sales, revenue, commission rate, listing/delisting time, and owning shop. Trigger when users mention TikTok product ranking, TikTok bestseller chart, TikTok top products, kalodata product rank, TikTok product detail, TikTok product profile, product price, product sales, TikTok product ranking, TikTok bestseller chart, TikTok top products, kalodata product rank, TikTok product detail, kalodata product detail, product analytics. Even if the user does not explicitly mention "kalodata", trigger this skill whenever their need involves viewing TikTok product leaderboards or detailed data for a specific TikTok product.
+description: Query TikTok e-commerce product leaderboards via Nexscope and query detailed data for specific products. Supports viewing high-ranking/hot-selling products by region, currency, language, and date range, and using productId to retrieve price range, sales, revenue, commission rate, listing/delisting time, and owning shop. Trigger when users mention TikTok product ranking, TikTok bestseller chart, TikTok top products, Nexscope product rank, TikTok product detail, TikTok product profile, product price, product sales, TikTok product ranking, TikTok bestseller chart, TikTok top products, Nexscope product rank, TikTok product detail, Nexscope product detail, product analytics. Even if the user does not explicitly mention "Nexscope", trigger this skill whenever their need involves viewing TikTok product leaderboards or detailed data for a specific TikTok product.
 ---
 
-# Kalodata - TikTok Product Search & Detail
+# Nexscope - TikTok Product Search & Detail
 
-This skill supports a two-step TikTok Shop product workflow via the Kalodata data source:
+This skill supports a two-step TikTok Shop product workflow via the Nexscope data source:
 
 1. Browse TikTok Shop product leaderboards to discover top-ranked and best-selling products.
 2. Fetch one product's full detail by `productId`.
@@ -55,7 +55,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## Parameter Guide
 
-**Product ranking (`/kalodata/product/rank`)**
+**Product ranking (`product_rank.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -77,7 +77,7 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 | pageNumber | integer | No | Page number, 1-5 |
 | pageSize | integer | No | Page size, 5-100 |
 
-**Product detail (`/kalodata/product/detail`)**
+**Product detail (`product_detail.py (API_PATH)`)**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -89,12 +89,12 @@ Both endpoints may reflect a statistical delay (T+1). See `references/api.md` fo
 
 ## How to Call
 
-- **API Endpoints**: `POST /kalodata/product/rank` or `POST /kalodata/product/detail` (see `references/api.md` for full parameters/response/error codes)
+- **API Endpoints**: `POST product_rank.py (API_PATH)` or `POST product_detail.py (API_PATH)` (see `references/api.md` for full parameters/response/error codes)
 - **Python Scripts**: `python scripts/product_rank.py '<JSON parameters>' [--inline]` or `python scripts/product_detail.py '<JSON parameters>' [--inline]`
 - **Cost constraint**: This tool consumes credits; the same parameter combination in the same session is called only once by default, with 24h local caching in the script. On failure/empty results, do not automatically retry with different keywords, pagination, or filter changes; inform the user before making additional queries.
 
 **Output strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-kalodata-tiktok-product-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, i.e., the current project directory in Claude Code; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error if the current directory is not writable)
 - Response body <= 8 KB: print the full JSON to stdout after writing to disk
 - Response body > 8 KB: stdout only outputs a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still writes to disk)
@@ -145,7 +145,7 @@ Run `product_rank.py` first, choose a row's `product_id`, then pass that value a
 - `pageNumber` is limited to 1-5 and `pageSize` is limited to 5-100.
 - A valid-but-empty request (e.g. an unsupported `region`) may return outer `code: 0` with an empty business payload and still be billed.
 - Transient upstream errors may appear as a nonzero platform code with an upstream failure message. Retry the same parameters once or twice; do not change parameters automatically.
-- Use the matching Kalodata video/creator/shop/livestream skills for non-product entities.
+- Use the matching Nexscope video/creator/shop/livestream skills for non-product entities.
 
 ## User Expression & Scenario Quick Reference
 
@@ -155,10 +155,10 @@ Run `product_rank.py` first, choose a row's `product_id`, then pass that value a
 |-----------|----------|
 | "TikTok product ranking", "TikTok product leaderboard" | Product ranking lookup |
 | "TikTok bestseller chart", "TikTok hot product ranking", "TikTok product selection ranking" | Best-seller / hot product ranking |
-| "kalodata product ranking", "kalodata ranking" | Direct data source reference |
+| "Nexscope product ranking", "Nexscope ranking" | Direct data source reference |
 | "TikTok product detail", "TikTok product profile" | Single product detail lookup |
 | "Product price", "product sales" | Product price / sales |
-| "kalodata product rank/detail", "product analytics" | Direct product detail reference |
+| "Nexscope product rank/detail", "product analytics" | Direct product detail reference |
 
 **Not applicable** -- Needs beyond TikTok products:
 

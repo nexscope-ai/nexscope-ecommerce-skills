@@ -50,12 +50,12 @@ The Nexscope ASIN Sales Estimates tool provides **daily estimated unit sales** a
 
 ## API Invocation
 
-- **API Endpoint**: `POST /tool-jungle-scout/sales-estimates/query` (see `references/api.md` for full parameters/responses/error codes)
+- **API Endpoint**: `POST amazon_sales_estimates.py (API_PATH)` (see `references/api.md` for full parameters/responses/error codes)
 - **Python Script**: `python scripts/amazon_sales_estimates.py '<JSON params>' [--inline]`
 - **Cost Constraints**: This tool consumes credits. The same parameter combination in the same session is only called once by default, with 24h local caching in the script. Failed or empty results should not trigger automatic retries with different keywords, pagination, or postal codes. Inform the user before making additional queries that will incur extra costs.
 
 **Output Strategy (default script behavior)**:
-- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/nexscope-junglescout-sales-estimates-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error out if the current directory is not writable)
+- **Always** write the full response to `<cwd>/nexscope/<YYYY-MM-DD>/<session>/data/<skill-id>-<timestamp>.json` (`<cwd>` is the working directory at script execution time, which in Claude Code is the current project directory; `<session>` is taken from the `SESSION_ID` environment variable, auto-grouped by user task; **do not write to /tmp**, error out if the current directory is not writable)
 - Response body less than or equal to 8 KB: print the full JSON to stdout after saving to disk
 - Response body greater than 8 KB: after saving, stdout prints only a summary (top-level fields, common counts like `total`/`costToken`, length of the largest list field + first 3 samples)
 - Add `--inline` to force full output to stdout (still saves to disk)
